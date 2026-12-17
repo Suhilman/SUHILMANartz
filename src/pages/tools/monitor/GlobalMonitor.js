@@ -18,9 +18,13 @@ import {
 import { PROXY } from './feeds';
 import { createSatOrbits } from './satOrbits';
 import { createMeteors } from './meteors';
+// The worker has to reach the browser untouched. Imported as a plain asset, Create React App runs it
+// through Babel, which adds imports of helper files by absolute paths on the build machine and
+// breaks the worker in production. `!!` skips every configured loader; file-loader just copies it.
+// eslint-disable-next-line import/no-webpack-loader-syntax
+import maplibreWorkerUrl from '!!file-loader?name=static/media/[name].[contenthash:8].[ext]!maplibre-gl/dist/maplibre-gl-worker.mjs';
 
-// MapLibre finds its worker through import.meta.url, which a bundler rewrites; point it at the emitted file.
-maplibregl.setWorkerUrl(new URL('maplibre-gl/dist/maplibre-gl-worker.mjs', import.meta.url).href);
+maplibregl.setWorkerUrl(maplibreWorkerUrl);
 
 /* ================================================================== */
 /* layer catalogue                                                     */
