@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkSUHILMANartz=self.webpackChunkSUHILMANartz||[]).push([[577],{6577(e,a,s){s.r(a),s.d(a,{default:()=>r});s(5043);var n=s(184),t=s(6033),l=s(4062),c=s(8131),i=s(579);const r=()=>(0,i.jsx)(t.A,{title:"TV Indonesia",icon:(0,i.jsx)(n.cap,{}),subtitle:"".concat(c.Ml.length," live channels: TVRI, regional and YouTube broadcasts"),badge:"Live stream",children:(0,i.jsx)(l.bD,{channels:c.Ml})})}}]);
+//# sourceMappingURL=577.e072e847.chunk.js.map
