@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { FaArrowLeft } from 'react-icons/fa';
 
-const ToolShell = ({ title, icon, subtitle, children }) => {
+const ToolShell = ({ title, icon, subtitle, badge = '100% Local', bleed = false, children }) => {
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -15,6 +15,7 @@ const ToolShell = ({ title, icon, subtitle, children }) => {
 
   return (
     <Page
+      $bleed={bleed}
       as={motion.div}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -40,11 +41,11 @@ const ToolShell = ({ title, icon, subtitle, children }) => {
             </div>
           </TitleWrap>
 
-          <LocalBadge>100% Local</LocalBadge>
+          {badge && <LocalBadge>{badge}</LocalBadge>}
         </TopRow>
       </TopBar>
 
-      <Content>{children}</Content>
+      <Content $bleed={bleed}>{children}</Content>
     </Page>
   );
 };
@@ -54,6 +55,13 @@ export default ToolShell;
 const Page = styled.div`
   min-height: 100vh;
   background: var(--body-bg-color);
+  ${({ $bleed }) => $bleed && `
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  `}
 `;
 
 const TopBar = styled.div`
@@ -168,4 +176,14 @@ const Content = styled.div`
   @media (max-width: 768px) {
     padding: 14px;
   }
+  ${({ $bleed }) => $bleed && `
+    && {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      max-width: none;
+      padding: 0;
+      position: relative;
+    }
+  `}
 `;

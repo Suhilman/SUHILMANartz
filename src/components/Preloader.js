@@ -237,7 +237,7 @@ const SectionHead = styled.div`
 
 const Bar = styled.span`
   width: 3px; height: 14px;
-  background: linear-gradient(180deg, #00f0ff, #b14aff);
+  background: linear-gradient(180deg, #5cc8d6, #9b87f5);
   border-radius: 2px;
 `;
 
@@ -319,8 +319,8 @@ const ProgressTrack = styled.div`
 
 const ProgressFill = styled.div`
   height: 100%;
-  background: linear-gradient(90deg, #00f0ff, #b14aff, #ff5b94);
-  box-shadow: 0 0 12px rgba(0, 240, 255, 0.7);
+  background: linear-gradient(90deg, #5cc8d6, #9b87f5, #e8789b);
+  box-shadow: 0 0 12px rgba(92, 200, 214, 0.7);
   transition: width 0.1s linear;
 `;
 

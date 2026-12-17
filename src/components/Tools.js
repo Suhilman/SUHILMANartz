@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 import {
   FaMagic, FaBezierCurve, FaCut, FaFileExport,
   FaFileImage, FaYoutube, FaMusic, FaToolbox, FaExternalLinkAlt,
-  FaLocationArrow,
+  FaLocationArrow, FaTv, FaBroadcastTower, FaGlobeAsia,
 } from 'react-icons/fa';
 import { RevealWords, Tilt } from './fx';
 
@@ -20,6 +20,24 @@ const TOOLS = [
   { href: 'imageconvert.html',    label: 'Image Converter',         desc: 'PNG · JPEG · WebP · BMP · ICO',      icon: <FaFileImage />   },
   { href: 'convert.html',         label: 'Document Converter',      desc: 'TXT · MD · HTML · DOCX · PDF',       icon: <FaFileExport />  },
   {
+    route: '/tools/monitor',
+    label: 'Global Monitor',
+    desc: 'Live globe: quakes, storms, radar, satellites',
+    icon: <FaGlobeAsia />,
+  },
+  {
+    route: '/tools/tv',
+    label: 'TV Indonesia',
+    desc: 'TVRI, regional & YouTube live channels',
+    icon: <FaTv />,
+  },
+  {
+    route: '/tools/radio',
+    label: 'Radio Indonesia',
+    desc: 'RRI, local FM & net radio, live',
+    icon: <FaBroadcastTower />,
+  },
+  {
     route: '/tools/location-simulator',
     label: 'Location Simulator',
     desc: 'Interactive map demo — teleport & simulate a route',
@@ -33,7 +51,6 @@ const Tools = () => {
   return (
     <Page>
       <SectionHeader>
-        <Eyebrow>{'// 04 — Toolkit'}</Eyebrow>
         <Title>
           <RevealWords>Tools</RevealWords>{' '}
           <span className="grad">
@@ -41,7 +58,7 @@ const Tools = () => {
             <RevealWords delay={0.25}>App</RevealWords>
           </span>
         </Title>
-        <Sub>Standalone browser utilities I've built — everything runs locally, nothing leaves your device.</Sub>
+        <Sub>Small browser tools I built. The image and document tools run entirely in your browser, the video tools need a local extractor server, TV and Radio play public live streams, and Global Monitor maps live public data feeds.</Sub>
       </SectionHeader>
 
       <ChipGrid>
@@ -101,13 +118,6 @@ const Page = styled.div`
   @media (max-width: 768px) { padding: 80px 5vw 60px; }
 `;
 const SectionHeader = styled.div` text-align: center; margin-bottom: 40px; `;
-const Eyebrow = styled.div`
-  font-family: var(--font-mono);
-  font-size: 12px; letter-spacing: 0.2em;
-  color: var(--tittle-color);
-  margin-bottom: 12px;
-  text-transform: uppercase;
-`;
 const Title = styled.h2`
   font-size: clamp(2rem, 4.5vw, 3.5rem);
   font-weight: 700;

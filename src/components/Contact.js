@@ -45,9 +45,8 @@ const ContactForm = ({ isDarkMode }) => {
     return (
         <Page>
             <Header>
-                <Eyebrow>{'// 06 — Contact'}</Eyebrow>
-                <Title><RevealWords>Let's</RevealWords> <RevealWords as="span" className="grad" delay={0.18}>build</RevealWords> <RevealWords delay={0.35}>something together</RevealWords></Title>
-                <Sub>Have a project, role, or idea in mind? Drop a message — I usually reply within a day.</Sub>
+                <Title><RevealWords>Get in</RevealWords> <RevealWords as="span" className="grad" delay={0.18}>touch</RevealWords></Title>
+                <Sub>Write to me about a project or a role. I usually reply within a day.</Sub>
             </Header>
 
             <Grid>
@@ -169,13 +168,6 @@ const Page = styled.div`
   @media (max-width: 768px) { padding: 80px 5vw 60px; }
 `;
 const Header = styled.div` text-align: center; margin-bottom: 56px; `;
-const Eyebrow = styled.div`
-  font-family: var(--font-mono);
-  font-size: 12px; letter-spacing: 0.2em;
-  color: var(--tittle-color);
-  margin-bottom: 12px;
-  text-transform: uppercase;
-`;
 const Title = styled.h2`
   font-size: clamp(2rem, 4.5vw, 3.5rem);
   font-weight: 700;

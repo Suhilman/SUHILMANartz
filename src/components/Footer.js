@@ -32,7 +32,7 @@ const Footer = () => {
                         <BrandTitle>SUHILMAN<span>artz</span></BrandTitle>
                     </BrandHead>
                     <Tagline>
-                        Get exclusive <em>IT &amp; Developer</em> updates straight to your inbox.
+                        Portfolio of an <em>application developer</em> in Bogor. Got a second? Rate the site.
                     </Tagline>
                     <Stars>
                         {[1, 2, 3, 4, 5].map((n) => (

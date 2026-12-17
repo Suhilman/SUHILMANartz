@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import styled from 'styled-components';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Select, MenuItem, Box } from '@mui/material';
-import { WireframeIcon3D, MatcapIcon3D, SpotlightIcon3D, LayersIcon3D, OceanIcon3D } from './Animation/threejs/icons';
+import { WireframeIcon3D, MatcapIcon3D, SpotlightIcon3D, LayersIcon3D, OceanIcon3D, ParticlesIcon3D } from './Animation/threejs/icons';
 import BasicGlobe from './Animation/Globe';
 import { RevealWords } from './fx';
 import CarColorPicker from './Animation/Car';
@@ -15,8 +15,10 @@ import MatcapNormalDemo from './Animation/threejs/MatcapNormalDemo';
 import SpotlightDemo from './Animation/threejs/SpotlightDemo';
 import TextureArrayViewer from './Animation/threejs/TextureArrayViewer';
 import CyberOcean from './Animation/threejs/CyberOcean';
+import ParticleMorph from './Animation/threejs/ParticleMorph';
 
 const tabs = [
+  { key: 'particles', label: 'Particle Morph',  icon: <ParticlesIcon3D size={22} /> },
   { key: 'wireframe', label: 'Wireframe Shapes', icon: <WireframeIcon3D size={22} /> },
   { key: 'matcap',    label: 'Matcap / Normal',  icon: <MatcapIcon3D size={22} /> },
   { key: 'spotlight', label: 'Spotlight Stage',  icon: <SpotlightIcon3D size={22} /> },
@@ -31,7 +33,7 @@ const tabs = [
 ];
 
 const Animation = () => {
-  const [selectedTab, setSelectedTab] = useState('wireframe');
+  const [selectedTab, setSelectedTab] = useState('particles');
 
   const renderContent = () => {
     switch (selectedTab) {
@@ -41,6 +43,7 @@ const Animation = () => {
       case 'carPicker': return <CarColorPicker />;
       case 'artwork':   return <ArtWork />;
       case 'circular':  return <DonutLoader />;
+      case 'particles': return <ParticleMorph />;
       case 'wireframe': return <WireframeShapes />;
       case 'matcap':    return <MatcapNormalDemo />;
       case 'spotlight': return <SpotlightDemo />;
@@ -53,9 +56,8 @@ const Animation = () => {
   return (
     <Page>
       <SectionHeader>
-        <Eyebrow>{'// 03 — Interactive'}</Eyebrow>
         <Title><RevealWords>Animation</RevealWords> <RevealWords as="span" className="grad" delay={0.2}>Lab</RevealWords></Title>
-        <Sub>A small playground of micro-experiences I've crafted.</Sub>
+        <Sub>Three.js and canvas experiments. Pick one from the list to run it.</Sub>
       </SectionHeader>
 
       <Shell>
@@ -211,13 +213,6 @@ const Page = styled.div`
   @media (max-width: 768px) { padding: 80px 5vw 60px; }
 `;
 const SectionHeader = styled.div` text-align: center; margin-bottom: 40px; `;
-const Eyebrow = styled.div`
-  font-family: var(--font-mono);
-  font-size: 12px; letter-spacing: 0.2em;
-  color: var(--tittle-color);
-  margin-bottom: 12px;
-  text-transform: uppercase;
-`;
 const Title = styled.h2`
   font-size: clamp(2rem, 4.5vw, 3.5rem);
   font-weight: 700;

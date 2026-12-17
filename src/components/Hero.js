@@ -45,10 +45,6 @@ const Hero = ({ isDarkMode }) => {
 
   return (
     <HeroWrapper>
-      {/* Decorative blobs */}
-      <Blob style={{ top: '-12%', left: '-8%', background: 'radial-gradient(circle, var(--accent-1) 0%, transparent 60%)' }} />
-      <Blob style={{ bottom: '-15%', right: '-10%', background: 'radial-gradient(circle, var(--accent-2) 0%, transparent 60%)' }} />
-      <Blob style={{ top: '40%', right: '20%', width: 220, height: 220, background: 'radial-gradient(circle, var(--accent-3) 0%, transparent 70%)' }} />
       <Grid />
 
       {/* Active chip — diposisikan di sisi kanan atas hero */}
@@ -74,10 +70,6 @@ const Hero = ({ isDarkMode }) => {
         animate="show"
       >
         <Left>
-          <span style={{ display: 'none' }}>
-            <img src={Bdi} alt="BDI" />
-            <span>{displayed || ' '}</span>
-          </span>
 
           {/* Big name */}
           <motion.div variants={fadeUp} style={{ marginTop: 2 }}>
@@ -89,9 +81,9 @@ const Hero = ({ isDarkMode }) => {
           {/* Description */}
           <motion.div variants={fadeUp}>
             <Description>
-              Software engineer building modern digital experiences — from
-              satellite network monitoring dashboards to mobile apps used
-              every day.
+              I lead front-end work at PT BIS DATA Indonesia. Lately that
+              means the network monitoring dashboard for the SATRIA-1
+              satellite hub, which the operations team keeps open all day.
             </Description>
           </motion.div>
 
@@ -167,8 +159,6 @@ const Hero = ({ isDarkMode }) => {
         <Right>
           <ProfileWrap as={motion.div} variants={fadeUp}>
             <Ring1 />
-            <Ring2 />
-            <Glow />
             <ProfileImage src={profile} alt="Suhilman" />
           </ProfileWrap>
 
@@ -196,15 +186,6 @@ export default Hero;
 
 /* ---------- styled ---------- */
 
-const float = keyframes`
-  0%,100% { transform: translateY(0); }
-  50%     { transform: translateY(-14px); }
-`;
-
-const rotate = keyframes`
-  to { transform: rotate(360deg); }
-`;
-
 const HeroWrapper = styled.section`
   position: relative;
   min-height: 100vh;
@@ -215,16 +196,6 @@ const HeroWrapper = styled.section`
     padding: 96px 5vw 60px;
     min-height: auto;
   }
-`;
-
-const Blob = styled.div`
-  position: absolute;
-  width: 380px; height: 380px;
-  border-radius: 50%;
-  filter: blur(80px);
-  opacity: 0.55;
-  z-index: -1;
-  animation: ${float} 8s ease-in-out infinite;
 `;
 
 const Grid = styled.div`
@@ -402,18 +373,20 @@ const SectionLabel = styled.div`
   }
 `;
 
+/* Quiet chips: 26 of them sit in the hero, so icons stay muted until hover. */
 const TechChip = styled.div`
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 6px 12px;
-  background: var(--card-bg-color);
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px;
+  background: transparent;
   border: 1px solid var(--glass-border);
   border-radius: 999px;
-  font-size: 13px; font-weight: 500;
+  font-size: 12.5px; font-weight: 500;
   color: var(--text-color);
   cursor: default;
-  transition: all 0.25s;
-  svg { color: var(--tittle-color); font-size: 16px; }
-  &:hover { border-color: var(--accent-1); box-shadow: 0 0 12px var(--accent-glow); }
+  transition: border-color 0.2s, color 0.2s;
+  svg { color: var(--text-muted); font-size: 14px; transition: color 0.2s; }
+  &:hover { border-color: var(--glass-border-strong); }
+  &:hover svg { color: var(--tittle-color); }
 `;
 
 const SocialLink = styled.a`
@@ -452,25 +425,8 @@ const ProfileWrap = styled.div`
 
 const Ring1 = styled.div`
   position: absolute; inset: 0;
-  border: 2px dashed var(--accent-1);
+  border: 1px solid var(--glass-border-strong);
   border-radius: 50%;
-  opacity: 0.35;
-  animation: ${rotate} 24s linear infinite;
-`;
-const Ring2 = styled.div`
-  position: absolute; inset: 8%;
-  border: 1px dashed var(--accent-2);
-  border-radius: 50%;
-  opacity: 0.3;
-  animation: ${rotate} 18s linear infinite reverse;
-`;
-const Glow = styled.div`
-  position: absolute; inset: 12%;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--accent-1) 0%, transparent 70%);
-  opacity: 0.35;
-  filter: blur(30px);
-  animation: ${float} 6s ease-in-out infinite;
 `;
 const ProfileImage = styled.img`
   position: relative;
@@ -478,7 +434,6 @@ const ProfileImage = styled.img`
   width: 90%;
   height: 90%;
   object-fit: contain;
-  animation: ${float} 5s ease-in-out infinite;
   filter: drop-shadow(0 20px 40px rgba(0,0,0,0.4));
 `;
 

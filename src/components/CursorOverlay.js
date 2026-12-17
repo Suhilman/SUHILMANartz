@@ -89,7 +89,7 @@ const Ring = styled.div`
   height: ${({ $hover }) => ($hover ? '56px' : '32px')};
   border-radius: 50%;
   border: 1.5px solid var(--accent-1);
-  background: ${({ $hover }) => ($hover ? 'rgba(0,240,255,0.08)' : 'transparent')};
+  background: ${({ $hover }) => ($hover ? 'rgba(92,200,214,0.08)' : 'transparent')};
   pointer-events: none;
   z-index: 99999;
   mix-blend-mode: screen;
@@ -106,7 +106,7 @@ const Spotlight = styled.div`
   pointer-events: none;
   z-index: 9998;
   background: radial-gradient(circle 600px at var(--mx, 50%) var(--my, 50%),
-              rgba(0, 240, 255, 0.06),
+              rgba(92, 200, 214, 0.06),
               transparent 60%);
   mix-blend-mode: screen;
   transition: opacity 0.3s;

@@ -36,12 +36,11 @@ const Documentation = () => {
   return (
     <Page>
       <SectionHeader>
-        <Eyebrow>{'// 05 — Showcase'}</Eyebrow>
         <Title>
           <RevealWords>Selected</RevealWords>{' '}
           <RevealWords as="span" className="grad" delay={0.2}>Projects</RevealWords>
         </Title>
-        <Sub>A glimpse of products I've helped ship across multiple industries.</Sub>
+        <Sub>Screens from products I designed or built. Click one to see it full size.</Sub>
       </SectionHeader>
 
       <BentoWrap expanded={expanded ? 1 : 0}>
@@ -140,13 +139,6 @@ const Page = styled.div`
   @media (max-width: 768px) { padding: 60px 5vw; }
 `;
 const SectionHeader = styled.div` text-align: center; margin-bottom: 32px; `;
-const Eyebrow = styled.div`
-  font-family: var(--font-mono);
-  font-size: 12px; letter-spacing: 0.2em;
-  color: var(--tittle-color);
-  margin-bottom: 12px;
-  text-transform: uppercase;
-`;
 const Title = styled.h2`
   font-size: clamp(2rem, 4.5vw, 3.5rem);
   font-weight: 700;

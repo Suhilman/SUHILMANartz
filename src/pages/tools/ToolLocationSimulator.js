@@ -14,11 +14,11 @@ import {
 const DEFAULT_CENTER = [-6.6350, 106.8290]; // Ciawi, Bogor
 
 const pinIcon = new L.DivIcon({
-  html: '<div style="background:linear-gradient(135deg,#00f0ff,#b14aff);width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4)"></div>',
+  html: '<div style="background:linear-gradient(135deg,#5cc8d6,#9b87f5);width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4)"></div>',
   className: '', iconSize: [30, 30], iconAnchor: [15, 30],
 });
 const waypointIcon = new L.DivIcon({
-  html: '<div style="background:#fff;width:12px;height:12px;border-radius:50%;border:3px solid #00f0ff;box-shadow:0 1px 4px rgba(0,0,0,.4)"></div>',
+  html: '<div style="background:#fff;width:12px;height:12px;border-radius:50%;border:3px solid #5cc8d6;box-shadow:0 1px 4px rgba(0,0,0,.4)"></div>',
   className: '', iconSize: [12, 12], iconAnchor: [6, 6],
 });
 
@@ -179,7 +179,7 @@ const ToolLocationSimulator = () => {
             {mode === 'teleport' && <Marker position={pin} icon={pinIcon} />}
             {mode === 'route' && route.length > 0 && (
               <>
-                <Polyline positions={route} pathOptions={{ color: '#00f0ff', weight: 3, dashArray: '6 8' }} />
+                <Polyline positions={route} pathOptions={{ color: '#5cc8d6', weight: 3, dashArray: '6 8' }} />
                 {route.map((p, i) => <Marker key={i} position={p} icon={waypointIcon} />)}
                 {playing && <AnimatedMarker path={route} onDone={() => setPlaying(false)} />}
               </>

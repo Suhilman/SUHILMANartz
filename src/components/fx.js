@@ -83,26 +83,29 @@ export const RevealWords = ({ children, className, as: As = 'span', delay = 0, s
   return (
     <As className={className} {...rest}>
       {words.map((w, i) => (
-        <span
-          key={i}
-          style={{
-            display: 'inline-block',
-            overflow: 'hidden',
-            verticalAlign: 'bottom',
-            lineHeight: 1.1,
-            paddingBottom: '0.12em',
-          }}
-        >
-          <motion.span
-            style={{ display: 'inline-block' }}
-            initial={{ y: '110%', opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.7, delay: delay + i * stagger, ease: [0.16, 1, 0.3, 1] }}
+        <React.Fragment key={i}>
+          <span
+            style={{
+              display: 'inline-block',
+              overflow: 'hidden',
+              verticalAlign: 'bottom',
+              lineHeight: 1.1,
+              paddingBottom: '0.12em',
+            }}
           >
-            {w}
-            {i < words.length - 1 ? ' ' : ''}
-          </motion.span>
-        </span>
+            <motion.span
+              style={{ display: 'inline-block' }}
+              initial={{ y: '110%', opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.7, delay: delay + i * stagger, ease: [0.16, 1, 0.3, 1] }}
+            >
+              {w}
+            </motion.span>
+          </span>
+          {/* The space must sit outside the inline-block: trailing whitespace inside one
+              is collapsed, which rendered "Where I've" as "WhereI've". */}
+          {i < words.length - 1 ? ' ' : null}
+        </React.Fragment>
       ))}
     </As>
   );
