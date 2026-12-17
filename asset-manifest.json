@@ -1,12 +1,12 @@
 {
   "files": {
     "main.css": "/SUHILMANartz/static/css/main.27ae252c.css",
-    "main.js": "/SUHILMANartz/static/js/main.7027da72.js",
+    "main.js": "/SUHILMANartz/static/js/main.d209af02.js",
     "static/css/148.566f58a4.chunk.css": "/SUHILMANartz/static/css/148.566f58a4.chunk.css",
     "static/js/148.df55f800.chunk.js": "/SUHILMANartz/static/js/148.df55f800.chunk.js",
     "static/js/577.e072e847.chunk.js": "/SUHILMANartz/static/js/577.e072e847.chunk.js",
     "static/js/896.9c32489f.chunk.js": "/SUHILMANartz/static/js/896.9c32489f.chunk.js",
-    "static/js/97.c2b63f44.chunk.js": "/SUHILMANartz/static/js/97.c2b63f44.chunk.js",
+    "static/js/97.c363a808.chunk.js": "/SUHILMANartz/static/js/97.c363a808.chunk.js",
     "static/css/91.566f58a4.chunk.css": "/SUHILMANartz/static/css/91.566f58a4.chunk.css",
     "static/js/91.36e62e34.chunk.js": "/SUHILMANartz/static/js/91.36e62e34.chunk.js",
     "static/css/409.c643cfcb.chunk.css": "/SUHILMANartz/static/css/409.c643cfcb.chunk.css",
@@ -24,8 +24,8 @@
     "static/js/267.c1c654b8.chunk.js": "/SUHILMANartz/static/js/267.c1c654b8.chunk.js",
     "static/js/994.17dac84c.chunk.js": "/SUHILMANartz/static/js/994.17dac84c.chunk.js",
     "static/js/769.d517bc4c.chunk.js": "/SUHILMANartz/static/js/769.d517bc4c.chunk.js",
-    "static/css/146.3a694e63.chunk.css": "/SUHILMANartz/static/css/146.3a694e63.chunk.css",
-    "static/js/146.cc502573.chunk.js": "/SUHILMANartz/static/js/146.cc502573.chunk.js",
+    "static/css/78.a87ef7e3.chunk.css": "/SUHILMANartz/static/css/78.a87ef7e3.chunk.css",
+    "static/js/78.76f4a03f.chunk.js": "/SUHILMANartz/static/js/78.76f4a03f.chunk.js",
     "static/js/720.42f0c0f4.chunk.js": "/SUHILMANartz/static/js/720.42f0c0f4.chunk.js",
     "static/js/826.ffaf079f.chunk.js": "/SUHILMANartz/static/js/826.ffaf079f.chunk.js",
     "static/js/46.e919bd88.chunk.js": "/SUHILMANartz/static/js/46.e919bd88.chunk.js",
@@ -41,7 +41,7 @@
     "static/media/nadiamobile.png": "/SUHILMANartz/static/media/nadiamobile.05d5bd459400de4b31ca.png",
     "static/media/beetpos.png": "/SUHILMANartz/static/media/beetpos.e078313e5a0cff38bc4a.png",
     "static/media/nmt.png": "/SUHILMANartz/static/media/nmt.5b076e83ad8af1c921d6.png",
-    "static/media/maplibre-gl-worker.mjs": "/SUHILMANartz/static/media/maplibre-gl-worker.7b3f238da6a2e6b66550.mjs",
+    "static/media/maplibre-gl-worker.mjs": "/SUHILMANartz/static/media/maplibre-gl-worker.57b3e314.mjs",
     "static/media/Benggala.png": "/SUHILMANartz/static/media/Benggala.8b86baafc3872b2d7718.png",
     "static/media/bdi-chat.png": "/SUHILMANartz/static/media/bdi-chat.88329342e525b2bbb14c.png",
     "static/media/artzhr.png": "/SUHILMANartz/static/media/artzhr.238d1a9d4a8dbbf23072.png",
@@ -53,12 +53,12 @@
     "static/media/artzdark.png": "/SUHILMANartz/static/media/artzdark.7d14b99341f36d9f566b.png",
     "index.html": "/SUHILMANartz/index.html",
     "main.27ae252c.css.map": "/SUHILMANartz/static/css/main.27ae252c.css.map",
-    "main.7027da72.js.map": "/SUHILMANartz/static/js/main.7027da72.js.map",
+    "main.d209af02.js.map": "/SUHILMANartz/static/js/main.d209af02.js.map",
     "148.566f58a4.chunk.css.map": "/SUHILMANartz/static/css/148.566f58a4.chunk.css.map",
     "148.df55f800.chunk.js.map": "/SUHILMANartz/static/js/148.df55f800.chunk.js.map",
     "577.e072e847.chunk.js.map": "/SUHILMANartz/static/js/577.e072e847.chunk.js.map",
     "896.9c32489f.chunk.js.map": "/SUHILMANartz/static/js/896.9c32489f.chunk.js.map",
-    "97.c2b63f44.chunk.js.map": "/SUHILMANartz/static/js/97.c2b63f44.chunk.js.map",
+    "97.c363a808.chunk.js.map": "/SUHILMANartz/static/js/97.c363a808.chunk.js.map",
     "91.566f58a4.chunk.css.map": "/SUHILMANartz/static/css/91.566f58a4.chunk.css.map",
     "91.36e62e34.chunk.js.map": "/SUHILMANartz/static/js/91.36e62e34.chunk.js.map",
     "409.c643cfcb.chunk.css.map": "/SUHILMANartz/static/css/409.c643cfcb.chunk.css.map",
@@ -76,14 +76,14 @@
     "267.c1c654b8.chunk.js.map": "/SUHILMANartz/static/js/267.c1c654b8.chunk.js.map",
     "994.17dac84c.chunk.js.map": "/SUHILMANartz/static/js/994.17dac84c.chunk.js.map",
     "769.d517bc4c.chunk.js.map": "/SUHILMANartz/static/js/769.d517bc4c.chunk.js.map",
-    "146.3a694e63.chunk.css.map": "/SUHILMANartz/static/css/146.3a694e63.chunk.css.map",
-    "146.cc502573.chunk.js.map": "/SUHILMANartz/static/js/146.cc502573.chunk.js.map",
+    "78.a87ef7e3.chunk.css.map": "/SUHILMANartz/static/css/78.a87ef7e3.chunk.css.map",
+    "78.76f4a03f.chunk.js.map": "/SUHILMANartz/static/js/78.76f4a03f.chunk.js.map",
     "720.42f0c0f4.chunk.js.map": "/SUHILMANartz/static/js/720.42f0c0f4.chunk.js.map",
     "826.ffaf079f.chunk.js.map": "/SUHILMANartz/static/js/826.ffaf079f.chunk.js.map",
     "46.e919bd88.chunk.js.map": "/SUHILMANartz/static/js/46.e919bd88.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.27ae252c.css",
-    "static/js/main.7027da72.js"
+    "static/js/main.d209af02.js"
   ]
 }
