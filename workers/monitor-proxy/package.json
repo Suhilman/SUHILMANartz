@@ -1,0 +1,8 @@
+{
+  "name": "suhilmanartz-monitor-proxy",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "smoke": "node test/smoke.mjs"
+  }
+}
