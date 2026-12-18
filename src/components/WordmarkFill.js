@@ -99,7 +99,7 @@ const FillText = styled.div`
   ${base}
   color: transparent;
   -webkit-text-fill-color: transparent;
-  background-image: linear-gradient(100deg, #00c2ff 0%, #6a5bff ${({ $variant }) => ($variant === 'back' ? 60 : 45)}%, #ff5b94 100%);
+  background-image: linear-gradient(100deg, #00c2ff 0%, #6a5bff ${({ $variant }) => ($variant === 'back' ? 60 : 45)}%, #e8789b 100%);
   -webkit-background-clip: text;
   background-clip: text;
   opacity: ${({ $variant }) => ($variant === 'back' ? 0.45 : 1)};

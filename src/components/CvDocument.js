@@ -1,12 +1,13 @@
 import React from 'react';
-import styled, { keyframes } from 'styled-components';
+import styled from 'styled-components';
+import DocFonts, { DOC_COLORS as C } from './docFonts';
+import DocOrnaments from './DocOrnaments';
 
 /**
- * React port of the former public/cv-suhilman.html — same design, same CSS
- * values, now a component instead of a static file. Content lives in
- * public/data/cvContent.js (loaded dynamically below since CRA's
- * ModuleScopePlugin blocks static imports from outside src/), shared with
- * the vector PDF generator in public/pdf/cv.js so both stay in sync.
+ * On-screen CV. Same geometry as the PDF generator (public/pdf/cv.js), written
+ * in CSS mm so both read as one design. Content lives in
+ * public/data/cvContent.js (loaded dynamically because CRA's ModuleScopePlugin
+ * blocks static imports from outside src/), shared with the PDF generator.
  */
 const CvDocument = () => {
   const [content, setContent] = React.useState(null);
@@ -16,150 +17,107 @@ const CvDocument = () => {
     import(/* webpackIgnore: true */ url).then((mod) => setContent(mod.default));
   }, []);
 
-  if (!content) return <Backdrop />;
+  if (!content) return <Backdrop><DocFonts /></Backdrop>;
+
+  const runs = (segments, strongColor) => segments.map((seg, i) => (
+    seg.strong ? <strong key={i} style={strongColor ? { color: strongColor } : undefined}>{seg.text}</strong> : <React.Fragment key={i}>{seg.text}</React.Fragment>
+  ));
 
   return (
     <Backdrop>
+      <DocFonts />
       <Page>
-        <Sidebar>
-          <AvatarWrap>
-            <AvatarRing />
-            <AvatarInner>
-              <img src={`${process.env.PUBLIC_URL}/${content.avatarSrc}`} alt={content.name} />
-            </AvatarInner>
-            <AvatarStatus title="Available" />
-          </AvatarWrap>
-          <Name>{content.name}</Name>
-          <Role>{content.role}</Role>
-          <AccentBar />
-
-          <SSection>
-            <SectionTitle>Contact</SectionTitle>
-            <ContactList>
-              {content.contact.map((c) => (
-                <ContactItem key={c.label}>
-                  <span className="label">{c.label}</span>
-                  <span className="value">{c.value}</span>
-                </ContactItem>
-              ))}
-            </ContactList>
-          </SSection>
-
-          <SSection>
-            <SectionTitle>Professional</SectionTitle>
-            {content.professionalSkills.map((s) => (
-              <Skill key={s.name} name={s.name} pct={s.pct} />
+        <DocOrnaments />
+        <Header>
+          <Photo src={`${process.env.PUBLIC_URL}/${content.avatarSrc}`} alt={content.name} />
+          <Identity>
+            <h1>{content.name}</h1>
+            <div className="role">{content.role}</div>
+            <div className="status"><span className="dot" />{content.status}</div>
+          </Identity>
+          <Contact>
+            {content.contact.map((c) => (
+              <li key={c.label} title={c.label}>{c.value}</li>
             ))}
-          </SSection>
+          </Contact>
+        </Header>
 
-          <SSection>
-            <SectionTitle>Soft Skills</SectionTitle>
-            {content.softSkills.map((s) => (
-              <Skill key={s.name} name={s.name} pct={s.pct} />
-            ))}
-          </SSection>
+        <Body>
+          <Main>
+            <Section>
+              <H2>Profile</H2>
+              <Profile>{runs(content.profile)}</Profile>
+            </Section>
 
-          <SSection $last>
-            <SectionTitle>Languages</SectionTitle>
-            {content.languages.map((l) => (
-              <LangItem key={l.name}>
-                <strong>{l.name}</strong>
-                <span>{l.level}</span>
-              </LangItem>
-            ))}
-          </SSection>
-        </Sidebar>
-
-        <Main>
-          <MainHead>
-            <div>
-              <MainEyebrow>{content.eyebrow}</MainEyebrow>
-              <MainTitle>{content.title}</MainTitle>
-            </div>
-            <MainTag>{content.tag}</MainTag>
-          </MainHead>
-
-          <MSection>
-            <KpiGrid>
-              {content.kpis.map((k) => (
-                <Kpi key={k.n}>
-                  <div className="n">{k.n}</div>
-                  <div className="l">
-                    {k.label.split('\n').map((line, i) => (
-                      <React.Fragment key={line}>
-                        {i > 0 && <br />}
-                        {line}
-                      </React.Fragment>
-                    ))}
+            <Section>
+              <H2>Experience</H2>
+              {content.jobs.map((job) => (
+                <Job key={job.company}>
+                  <div className="row">
+                    <span className="company">{job.company}</span>
+                    <span className="period">{job.period}</span>
                   </div>
-                </Kpi>
+                  <div className="row sub">
+                    <span className="role">{job.role}</span>
+                    <span className="loc">{job.location}</span>
+                  </div>
+                  <ul>
+                    {job.bullets.map((b, bi) => <li key={bi}>{runs(b)}</li>)}
+                  </ul>
+                  <div className="stack"><strong>Stack</strong>{job.tech}</div>
+                </Job>
               ))}
-            </KpiGrid>
-          </MSection>
+            </Section>
+          </Main>
 
-          <MSection>
-            <MTitle><span className="num">{'// 01'}</span><h2>Profile</h2></MTitle>
-            <ProfileText>
-              {content.profile.map((seg, i) => (seg.strong ? <strong key={i}>{seg.text}</strong> : <React.Fragment key={i}>{seg.text}</React.Fragment>))}
-            </ProfileText>
-          </MSection>
+          <Side>
+            <Section>
+              <H2>Skills</H2>
+              <List>{content.professionalSkills.map((s) => <li key={s.name}>{s.name}</li>)}</List>
+            </Section>
 
-          <MSection>
-            <MTitle><span className="num">{'// 02'}</span><h2>Experience</h2></MTitle>
-            {content.jobs.map((job, i) => (
-              <Job key={job.company} $last={i === content.jobs.length - 1}>
-                <div className="job-head">
-                  <div className="job-company">{job.company}</div>
-                  <div className="job-period">{job.period}</div>
-                </div>
-                <div className="job-sub">
-                  <div className="job-role">{job.role}</div>
-                  <div className="job-loc">{job.location}</div>
-                </div>
-                <ul>
-                  {job.bullets.map((runs, bi) => (
-                    <li key={bi}>{runs.map((seg, si) => (seg.strong ? <strong key={si}>{seg.text}</strong> : <React.Fragment key={si}>{seg.text}</React.Fragment>))}</li>
-                  ))}
-                </ul>
-                <div className="job-tech"><strong>Tech</strong>&nbsp;{job.tech}</div>
-              </Job>
-            ))}
-          </MSection>
+            <Section>
+              <H2>Tech Stack</H2>
+              <Tags>{content.techStack.map((t) => <span key={t}>{t}</span>)}</Tags>
+            </Section>
 
-          <MSection>
-            <MTitle><span className="num">{'// 03'}</span><h2>Education</h2></MTitle>
-            <Split2>
+            <Section>
+              <H2>Education</H2>
               {content.education.map((e) => (
-                <EduItem key={e.school}>
-                  <div className="edu-dot" />
-                  <div className="edu-info">
-                    <div className="edu-school">{e.school}</div>
-                    <div className="edu-major">{e.major}</div>
-                  </div>
-                  <div className="edu-year">{e.year}</div>
-                </EduItem>
+                <Edu key={e.school}>
+                  <div className="school">{e.school}</div>
+                  <div className="row"><span>{e.major}</span><span>{e.year}</span></div>
+                </Edu>
               ))}
-            </Split2>
-          </MSection>
+            </Section>
 
-          <MSection $last>
-            <MTitle><span className="num">{'// 04'}</span><h2>Tech Stack &amp; Portfolio</h2></MTitle>
-            <BottomCard>
-              <StackChips>
-                {content.techStack.map((t) => <span className="chip" key={t}>{t}</span>)}
-              </StackChips>
-              <QrCard>
-                <img
-                  alt="Scan portfolio"
-                  crossOrigin="anonymous"
-                  src={`https://quickchart.io/qr?text=${encodeURIComponent(content.portfolioUrl)}&size=320&dark=07070d&light=ffffff&margin=0&ecLevel=Q&format=png`}
-                />
-                <div className="qr-label">Scan Me</div>
-                <div className="qr-url">suhilman.github.io/<br />SUHILMANartz</div>
-              </QrCard>
-            </BottomCard>
-          </MSection>
-        </Main>
+            <Section>
+              <H2>Soft Skills</H2>
+              <List>{content.softSkills.map((s) => <li key={s.name}>{s.name}</li>)}</List>
+            </Section>
+
+            <Section>
+              <H2>Languages</H2>
+              <List>
+                {content.languages.map((l) => (
+                  <li key={l.name} className="split"><span>{l.name}</span><span className="muted">{l.level}</span></li>
+                ))}
+              </List>
+            </Section>
+
+            <Qr>
+              <img
+                alt="QR code to the portfolio site"
+                crossOrigin="anonymous"
+                src={`https://quickchart.io/qr?text=${encodeURIComponent(content.portfolioUrl)}&size=320&dark=0f172a&light=ffffff&margin=0&ecLevel=Q&format=png`}
+              />
+              <div>
+                <strong>Portfolio</strong>
+                <span>suhilman.github.io/<br />SUHILMANartz</span>
+              </div>
+            </Qr>
+          </Side>
+        </Body>
       </Page>
     </Backdrop>
   );
@@ -167,394 +125,235 @@ const CvDocument = () => {
 
 export default CvDocument;
 
-const Skill = ({ name, pct }) => (
-  <SkillWrap>
-    <div className="skill-head"><span className="skill-name">{name}</span><span className="skill-lv">{pct}%</span></div>
-    <div className="bar"><span style={{ width: `${pct}%` }} /></div>
-  </SkillWrap>
-);
-
 // ---------------------------------------------------------------------------
-const spin = keyframes`to { transform: rotate(360deg); }`;
+// Geometry mirrors public/pdf/cv.js: 14mm margins, 25mm photo, 118mm main
+// column + 10mm gutter + 54mm side column, body starting at 50mm.
 
 const Backdrop = styled.div`
   min-height: 100%;
   width: 100%;
-  background: #f4f6fa;
+  background: #eef1f5;
   padding: 24px 0;
-  font-family: 'Hanken Grotesk', sans-serif;
-  font-size: 14px;
-  line-height: 1.55;
-  color: #0f172a;
+  font-family: 'Hanken Grotesk', system-ui, sans-serif;
+  color: ${C.text};
   -webkit-font-smoothing: antialiased;
   display: flex;
   justify-content: center;
-
-  /* The original document reset every element with *{margin:0;padding:0;box-sizing:
-     border-box} -- without it, native tags like h1/h2 keep browser default margins
-     (e.g. h2's ~0.83em) that throw off the flex align-items:flex-end pairings below. */
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 `;
 
 const Page = styled.div`
   width: 210mm;
-  height: 297mm;
+  min-height: 297mm;
   flex-shrink: 0;
   background: #fff;
-  box-shadow: 0 8px 40px rgba(15, 23, 42, .18);
-  display: grid;
-  grid-template-columns: 74mm 1fr;
-  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 12px 40px rgba(15, 23, 42, .10);
+  /* bottom padding keeps text clear of the 21mm wave band (DocOrnaments) */
+  padding: 14mm 14mm 21mm;
   position: relative;
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 4px;
-    background: linear-gradient(135deg, #00f0ff 0%, #b14aff 50%, #ff5b94 100%);
-    z-index: 5;
-    border-radius: 6px 6px 0 0;
-  }
-  @media (max-width: 760px) {
+  isolation: isolate;
+  overflow: hidden;
+  @media (max-width: 820px) {
     width: 100%;
-    height: auto;
-    border-radius: 0;
-    grid-template-columns: 1fr;
+    min-height: 0;
+    /* the wave band scales with page width: 21/210 = 10% of it */
+    padding: 24px 20px calc(24px + 10%);
   }
 `;
 
-const Sidebar = styled.aside`
-  background: #07070d;
-  color: #e8e9f3;
-  padding: 24px 20px 22px;
-  position: relative;
-  overflow: hidden;
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(circle at 20% 8%, rgba(0, 240, 255, .12), transparent 50%),
-      radial-gradient(circle at 80% 90%, rgba(177, 74, 255, .10), transparent 50%);
-    pointer-events: none;
+const Header = styled.header`
+  display: grid;
+  grid-template-columns: 25mm 1fr auto;
+  column-gap: 6mm;
+  align-items: start;
+  padding-bottom: 5mm;
+  border-bottom: 0.3mm solid ${C.rule};
+  @media (max-width: 820px) {
+    grid-template-columns: 72px 1fr;
+    row-gap: 16px;
   }
-  > * { position: relative; z-index: 1; }
 `;
 
-const AvatarWrap = styled.div`
-  position: relative;
-  width: 108px;
-  height: 108px;
-  margin: 20px auto 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  &::before, &::after {
-    content: '';
-    position: absolute;
-    width: 12px;
-    height: 12px;
-    border: 2px solid #00f0ff;
-    z-index: 2;
-  }
-  &::before { top: -5px; left: -5px; border-right: none; border-bottom: none; }
-  &::after { bottom: -5px; right: -5px; border-left: none; border-top: none; border-color: #ff5b94; }
-`;
-
-const AvatarRing = styled.div`
-  position: absolute;
-  inset: -3px;
+const Photo = styled.img`
+  width: 25mm;
+  height: 25mm;
   border-radius: 50%;
-  background: conic-gradient(from 0deg, #00f0ff, #b14aff, #ff5b94, #00f0ff);
-  animation: ${spin} 8s linear infinite;
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: conic-gradient(from 0deg, #00f0ff, #b14aff, #ff5b94, #00f0ff);
-    filter: blur(12px);
-    opacity: .5;
-    z-index: -1;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 0.3mm solid ${C.rule};
+  display: block;
+  @media (max-width: 820px) { width: 72px; height: 72px; }
+`;
+
+const Identity = styled.div`
+  padding-top: 3mm;
+  h1 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 1;
+    letter-spacing: -.01em;
+    color: ${C.ink};
   }
+  .role { margin-top: 2.4mm; font-size: 12px; line-height: 1; font-weight: 600; color: ${C.accent}; }
+  .status {
+    margin-top: 2.6mm;
+    display: flex;
+    align-items: center;
+    gap: 1.6mm;
+    font-size: 9.5px;
+    line-height: 1;
+    font-weight: 500;
+    color: ${C.muted};
+  }
+  .dot { width: 1.6mm; height: 1.6mm; border-radius: 50%; background: ${C.green}; flex-shrink: 0; }
+  @media (max-width: 820px) { padding-top: 4px; }
 `;
 
-const AvatarInner = styled.div`
-  position: relative;
-  width: 102px;
-  height: 102px;
-  border-radius: 50%;
-  overflow: hidden;
-  background: #11111c;
-  border: 2px solid #07070d;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), 0 6px 18px rgba(0, 0, 0, .45);
-  img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; filter: contrast(1.05) saturate(1.05); }
-`;
-
-const AvatarStatus = styled.div`
-  position: absolute;
-  bottom: 4px;
-  right: 4px;
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: #22c55e;
-  border: 2px solid #07070d;
-  box-shadow: 0 0 0 2px rgba(34, 197, 94, .25), 0 0 8px rgba(34, 197, 94, .7);
-  z-index: 3;
-`;
-
-const Name = styled.h1`
-  font-family: 'Fraunces', 'Hanken Grotesk', serif;
-  font-weight: 700;
-  font-size: 30px;
-  line-height: 1;
-  letter-spacing: -.02em;
-  background: linear-gradient(135deg, #00f0ff 0%, #b14aff 50%, #ff5b94 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  margin-bottom: 6px;
-  text-align: center;
-`;
-
-const Role = styled.div`
-  font-size: 11px;
-  color: #8b8da3;
-  margin-bottom: 16px;
-  text-align: center;
-  font-family: 'IBM Plex Mono', monospace;
-  letter-spacing: .04em;
-`;
-
-const AccentBar = styled.div`
-  width: 55%;
-  height: 2.5px;
-  background: linear-gradient(135deg, #00f0ff 0%, #b14aff 50%, #ff5b94 100%);
-  border-radius: 2px;
-  margin: 0 auto 18px;
-`;
-
-const SSection = styled.div`
-  margin-bottom: ${({ $last }) => ($last ? 0 : '16px')};
-`;
-
-const SectionTitle = styled.div`
-  font-family: 'Fraunces', 'Hanken Grotesk', serif;
-  font-weight: 700;
-  font-size: 10.5px;
-  letter-spacing: .16em;
-  color: #00f0ff;
-  text-transform: uppercase;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 10px;
-  &::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(0, 240, 255, .5), transparent); }
-`;
-
-const ContactList = styled.div`display: flex; flex-direction: column; gap: 9px;`;
-
-const ContactItem = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  font-size: 10.5px;
-  word-break: break-word;
-  .label { font-family: 'IBM Plex Mono', monospace; font-size: 8px; letter-spacing: .16em; color: #00f0ff; text-transform: uppercase; }
-  .value { color: #e8e9f3; line-height: 1.4; }
-`;
-
-const SkillWrap = styled.div`
-  margin-bottom: 9px;
-  .skill-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3px; }
-  .skill-name { font-size: 10.5px; color: #e8e9f3; font-weight: 500; }
-  .skill-lv { font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: #8b8da3; }
-  .bar { height: 4px; background: rgba(255, 255, 255, .06); border-radius: 999px; overflow: hidden; }
-  .bar > span { display: block; height: 100%; background: linear-gradient(135deg, #00f0ff, #b14aff); border-radius: 999px; }
-`;
-
-const LangItem = styled.div`
-  display: flex;
-  justify-content: space-between;
-  font-size: 10.5px;
-  padding: 4px 0;
-  strong { color: #e8e9f3; font-weight: 600; }
-  span { color: #8b8da3; font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; }
-`;
-
-const Main = styled.main`
-  padding: 20px 24px 18px;
-  color: #0f172a;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-`;
-
-const MainHead = styled.div`
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  margin-bottom: 12px;
-  padding-bottom: 9px;
-  border-bottom: 1px solid #e2e8f0;
-`;
-
-const MainEyebrow = styled.div`
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 10px;
-  letter-spacing: .2em;
-  color: #b14aff;
-  text-transform: uppercase;
-  margin-bottom: 4px;
-`;
-
-const MainTitle = styled.div`
-  font-family: 'Fraunces', 'Hanken Grotesk', serif;
-  font-weight: 700;
-  font-size: 15px;
-  letter-spacing: .03em;
-  color: #0f172a;
-  text-transform: uppercase;
-`;
-
-const MainTag = styled.div`
-  font-family: 'IBM Plex Mono', monospace;
+const Contact = styled.ul`
+  list-style: none;
+  text-align: right;
   font-size: 9.5px;
-  color: #475569;
-  letter-spacing: .05em;
-  white-space: nowrap;
+  line-height: 4.15mm;
+  color: ${C.text};
+  margin-top: -0.4mm;
+  @media (max-width: 820px) {
+    grid-column: 1 / -1;
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.7;
+  }
 `;
 
-const MSection = styled.section`margin-bottom: ${({ $last }) => ($last ? 0 : '6px')};`;
-
-const MTitle = styled.div`
-  display: flex;
-  align-items: flex-end;
-  gap: 10px;
-  margin-bottom: 7px;
-  .num { font-family: 'IBM Plex Mono', monospace; font-size: 10px; line-height: 1; color: #b14aff; letter-spacing: .18em; text-transform: uppercase; padding-bottom: 2px; }
-  h2 { font-family: 'Fraunces', 'Hanken Grotesk', serif; font-weight: 700; font-size: 17px; letter-spacing: -.01em; color: #0f172a; line-height: 1; }
-  &::after { content: ''; flex: 1; height: 1px; background: #e2e8f0; margin-bottom: 5px; }
+const Body = styled.div`
+  display: grid;
+  grid-template-columns: 118mm 1fr;
+  column-gap: 10mm;
+  padding-top: 6mm;
+  @media (max-width: 820px) {
+    grid-template-columns: 1fr;
+    row-gap: 8px;
+    padding-top: 20px;
+  }
 `;
 
-const ProfileText = styled.p`
+const Main = styled.main`min-width: 0;`;
+const Side = styled.aside`min-width: 0;`;
+
+const Section = styled.section`
+  & + & { margin-top: 7mm; }
+`;
+
+const H2 = styled.h2`
+  font-size: 8.5px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: ${C.accent};
+  padding-bottom: 1.6mm;
+  border-bottom: 0.25mm solid ${C.rule};
+  margin-bottom: 3.2mm;
+  @media (max-width: 820px) { font-size: 11px; }
+`;
+
+const Profile = styled.p`
   font-size: 10.5px;
   line-height: 1.55;
-  color: #475569;
-  strong { color: #0f172a; font-weight: 600; }
-`;
-
-const KpiGrid = styled.div`display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;`;
-
-const Kpi = styled.div`
-  background: linear-gradient(135deg, #f8fafc, #fff);
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  padding: 7px 10px;
-  position: relative;
-  overflow: hidden;
-  &::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: linear-gradient(135deg, #00f0ff, #b14aff); }
-  .n {
-    font-family: 'Fraunces', 'Hanken Grotesk', serif;
-    font-weight: 700;
-    font-size: 17px;
-    line-height: 1;
-    background: linear-gradient(135deg, #00f0ff 0%, #b14aff 50%, #ff5b94 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin-bottom: 2px;
-  }
-  .l { font-family: 'IBM Plex Mono', monospace; font-size: 7.5px; letter-spacing: .1em; color: #475569; text-transform: uppercase; line-height: 1.3; }
+  color: ${C.body};
+  strong { color: ${C.ink}; font-weight: 600; }
+  @media (max-width: 820px) { font-size: 14px; }
 `;
 
 const Job = styled.article`
-  margin-bottom: ${({ $last }) => ($last ? '3px' : '7px')};
-  ${({ $last }) => !$last && `padding-bottom: 7px; border-bottom: 1px dashed #e2e8f0;`}
-  .job-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1px; }
-  .job-company { font-family: 'Fraunces', 'Hanken Grotesk', serif; font-weight: 700; font-size: 12px; color: #0f172a; }
-  .job-period { font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: #b14aff; font-weight: 500; }
-  .job-sub { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
-  .job-role { font-size: 10px; font-weight: 600; color: #0891b2; }
-  .job-loc { font-size: 8.5px; color: #475569; font-family: 'IBM Plex Mono', monospace; }
-  ul { list-style: none; padding: 0; margin: 0 0 4px; }
-  li { position: relative; padding-left: 11px; margin-bottom: 2px; font-size: 9.5px; line-height: 1.45; color: #0f172a; }
-  li::before { content: '▸'; position: absolute; left: 0; top: 0; color: #00f0ff; font-weight: 700; }
-  li strong { color: #0f172a; font-weight: 600; }
-  .job-tech {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 8px;
-    color: #7c3aed;
-    background: #f5f3ff;
-    border-left: 2px solid #b14aff;
-    padding: 4px 7px;
-    border-radius: 0 4px 4px 0;
-    margin-top: 3px;
+  & + & { margin-top: 6mm; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .company { font-size: 11.5px; line-height: 1; font-weight: 700; color: ${C.ink}; }
+  .period { font-size: 9px; font-weight: 500; color: ${C.muted}; white-space: nowrap; }
+  .sub { margin-top: 1.3mm; }
+  .role { font-size: 10px; line-height: 1; font-weight: 600; color: ${C.accent}; }
+  .loc { font-size: 9px; color: ${C.muted}; white-space: nowrap; }
+  ul { list-style: none; margin-top: 2.2mm; }
+  li {
+    position: relative;
+    padding-left: 3.6mm;
+    font-size: 10px;
     line-height: 1.45;
-    strong { color: #b14aff; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; font-size: 8px; }
+    color: ${C.text};
+    & + li { margin-top: 0.9mm; }
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0.5mm;
+      top: calc(0.725em - 0.45mm);
+      width: 0.9mm;
+      height: 0.9mm;
+      border-radius: 50%;
+      background: ${C.accent};
+    }
+    strong { color: ${C.ink}; font-weight: 600; }
+  }
+  .stack {
+    margin-top: 1.5mm;
+    font-size: 8.5px;
+    line-height: 1.45;
+    color: ${C.muted};
+    strong { font-weight: 600; margin-right: 1.8mm; }
+  }
+  @media (max-width: 820px) {
+    .company { font-size: 15px; }
+    .period, .loc { font-size: 12px; }
+    .role { font-size: 13px; }
+    li { font-size: 13.5px; }
+    .stack { font-size: 12px; }
   }
 `;
 
-/* grid-auto-flow:column (not the default row) fills column 1 top-to-bottom first, then
-   column 2 — matching content.education's natural [newest..oldest] order — while still
-   being a REAL grid (unlike two independently-stacked divs), so item 1 & item 3 share
-   row 1's height and item 2 & item 4 share row 2's, even when one wraps to 2 lines. */
-const Split2 = styled.div`
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: repeat(2, auto);
-  grid-auto-flow: column;
-  gap: 4px 18px;
-  align-items: start;
+const List = styled.ul`
+  list-style: none;
+  li {
+    font-size: 10px;
+    line-height: 1;
+    color: ${C.text};
+    & + li { margin-top: 2.5mm; }
+  }
+  .split { display: flex; justify-content: space-between; }
+  .muted { color: ${C.muted}; font-size: 9px; }
+  @media (max-width: 820px) { li { font-size: 13.5px; } .muted { font-size: 12px; } }
 `;
 
-const EduItem = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 5px 0;
-  border-bottom: 1px dashed #e2e8f0;
-  /* grid-auto-flow:column means the bottom row is the last TWO dom siblings (one per
-     column), not just the very last one — :last-child alone would leave a dangling
-     divider under the first column's bottom item. */
-  &:nth-last-child(-n+2) { border-bottom: none; }
-  .edu-dot { width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg, #00f0ff 0%, #b14aff 50%, #ff5b94 100%); flex-shrink: 0; }
-  .edu-info { flex: 1; min-width: 0; }
-  .edu-school { font-weight: 700; font-size: 11px; color: #0f172a; line-height: 1.25; }
-  .edu-major { font-size: 9.5px; color: #475569; margin-top: 1px; }
-  .edu-year { font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: #b14aff; font-weight: 500; flex-shrink: 0; }
-`;
-
-const BottomCard = styled.div`
-  display: grid;
-  grid-template-columns: 1fr 96px;
-  gap: 12px;
-  align-items: center;
-  background: linear-gradient(135deg, #fafbfd, #fff);
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  padding: 9px 12px;
-  margin-top: 2px;
-`;
-
-const StackChips = styled.div`
+const Tags = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  .chip { font-family: 'Hanken Grotesk', sans-serif; font-size: 8.5px; font-weight: 500; padding: 2px 7px; background: #13131f; border: 1px solid #26263a; border-radius: 999px; color: #e8e9f3; }
+  gap: 1.4mm;
+  span {
+    font-size: 8.5px;
+    line-height: 4.6mm;
+    height: 4.6mm;
+    padding: 0 1.8mm;
+    border-radius: 0.9mm;
+    background: ${C.tag};
+    color: ${C.body};
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  @media (max-width: 820px) { span { font-size: 12px; height: auto; line-height: 1.9; padding: 0 8px; } }
 `;
 
-const QrCard = styled.div`
+const Edu = styled.div`
+  & + & { margin-top: 2.6mm; }
+  .school { font-size: 9.5px; line-height: 1.3; font-weight: 600; color: ${C.ink}; }
+  .row { margin-top: 0.7mm; display: flex; justify-content: space-between; font-size: 8.5px; line-height: 1; color: ${C.muted}; }
+  @media (max-width: 820px) { .school { font-size: 13.5px; } .row { font-size: 12px; } }
+`;
+
+const Qr = styled.div`
+  margin-top: 8mm;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-  padding: 5px;
-  background: #fff;
-  border: 1px solid #e2e8f0;
-  border-radius: 6px;
-  img { width: 72px; height: 72px; display: block; }
-  .qr-label { font-family: 'IBM Plex Mono', monospace; font-size: 7.5px; letter-spacing: .18em; color: #b14aff; text-transform: uppercase; font-weight: 700; }
-  .qr-url { font-family: 'IBM Plex Mono', monospace; font-size: 7px; color: #475569; text-align: center; letter-spacing: .02em; }
+  align-items: flex-start;
+  gap: 3.5mm;
+  img { width: 19mm; height: 19mm; display: block; }
+  div { padding-top: 3mm; display: flex; flex-direction: column; gap: 1.2mm; }
+  strong { font-size: 9px; line-height: 1; font-weight: 600; color: ${C.ink}; }
+  span { font-size: 8.5px; line-height: 1.3; color: ${C.muted}; }
 `;

@@ -224,9 +224,9 @@ const SwapBtn = styled.button`
   cursor: pointer;
   transition: all 0.25s;
   &:hover {
-    background: rgba(177, 74, 255, 0.15);
+    background: rgba(155, 135, 245, 0.15);
     color: var(--accent-2);
-    box-shadow: 0 0 18px rgba(177, 74, 255, 0.35);
+    box-shadow: 0 0 18px rgba(155, 135, 245, 0.35);
   }
   svg { font-size: 12px; }
   @media (max-width: 768px) {
@@ -270,9 +270,9 @@ const Spinner = styled.svg`
 
 const ErrorBar = styled.div`
   padding: 8px 24px;
-  background: rgba(255, 91, 148, 0.12);
-  border-bottom: 1px solid rgba(255, 91, 148, 0.4);
-  color: #ff5b94;
+  background: rgba(232, 120, 155, 0.12);
+  border-bottom: 1px solid rgba(232, 120, 155, 0.4);
+  color: #e8789b;
   font-family: var(--font-body);
   font-size: 12.5px;
   text-align: center;

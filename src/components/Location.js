@@ -179,10 +179,10 @@ const StatIcon = styled.div`
   border-radius: 8px;
   flex-shrink: 0;
   display: flex; align-items: center; justify-content: center;
-  background: rgba(0, 240, 255, 0.1);
+  background: rgba(92, 200, 214, 0.1);
   color: var(--tittle-color);
   font-size: 13px;
-  &.fare { background: rgba(255, 91, 148, 0.12); color: var(--accent-3); }
+  &.fare { background: rgba(232, 120, 155, 0.12); color: var(--accent-3); }
 `;
 const StatText = styled.div`
   display: flex; flex-direction: column; line-height: 1.1; min-width: 0;

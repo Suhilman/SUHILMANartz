@@ -12,6 +12,9 @@ import DocViewer from './components/DocViewer';
 import './App.css';
 
 const ToolLocationSimulator = lazy(() => import('./pages/tools/ToolLocationSimulator'));
+const ToolLiveTV = lazy(() => import('./pages/tools/ToolLiveTV'));
+const ToolLiveRadio = lazy(() => import('./pages/tools/ToolLiveRadio'));
+const ToolGlobalMonitor = lazy(() => import('./pages/tools/ToolGlobalMonitor'));
 
 const Experience    = lazy(() => import('./components/Experience'));
 const Animation     = lazy(() => import('./components/Animation'));
@@ -137,7 +140,7 @@ function App() {
           path="/cv"
           element={
             <DocViewer
-              title="Suhilman — Curiculum Vitae"
+              title="Suhilman — Curriculum Vitae"
               docType="cv"
               swapRoute="/portfolio"
               swapLabel="View Portfolio"
@@ -151,7 +154,7 @@ function App() {
               title="Suhilman — Portfolio"
               docType="portfolio"
               swapRoute="/cv"
-              swapLabel="View Curiculum Vitae"
+              swapLabel="View Curriculum Vitae"
             />
           }
         />
@@ -160,6 +163,30 @@ function App() {
           element={
             <Suspense fallback={<SectionFallback />}>
               <ToolLocationSimulator />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/tools/tv"
+          element={
+            <Suspense fallback={<SectionFallback />}>
+              <ToolLiveTV />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/tools/radio"
+          element={
+            <Suspense fallback={<SectionFallback />}>
+              <ToolLiveRadio />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/tools/monitor"
+          element={
+            <Suspense fallback={<SectionFallback />}>
+              <ToolGlobalMonitor />
             </Suspense>
           }
         />

@@ -6,20 +6,21 @@ import { FaFileDownload, FaGraduationCap } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
 import { Tilt, RevealWords } from './fx';
 
-const FORMAL_SKILLS = [
-    { name: 'Communication',       level: 90 },
-    { name: 'Technical Writing',   level: 60 },
-    { name: 'System Analysis',     level: 90 },
-    { name: 'Problem Solving',     level: 85 },
-    { name: 'Algorithm & Logic',   level: 80 },
+const SOFT_SKILLS = [
+    { name: 'Communication',      level: 90 },
+    { name: 'System analysis',    level: 90 },
+    { name: 'Problem solving',    level: 85 },
+    { name: 'Algorithms & logic', level: 80 },
+    { name: 'Technical writing',  level: 60 },
 ];
 
-const PROFESSIONAL_SKILLS = [
-    { name: 'React / Next.js / Vue.js',                  level: 90 },
-    { name: 'Flutter / Swift / React Native',            level: 60 },
-    { name: 'UI/UX Design',                              level: 75 },
-    { name: 'Laravel / Nest.js / Express.js / PHP',      level: 65 },
-    { name: 'Adobe / Microsoft Office',                  level: 80 },
+const TECHNICAL_SKILLS = [
+    { name: 'React / Next.js / Vue.js',             level: 90 },
+    { name: 'UI/UX design in Figma',                level: 75 },
+    { name: 'Laravel / Nest.js / Express.js / PHP', level: 65 },
+    { name: 'Flutter / Swift / React Native',       level: 60 },
+    { name: 'Python / Rust',                        level: 50 },
+    { name: 'Adobe / Microsoft Office',             level: 80 },
 ];
 
 const EDUCATION_HISTORY = [
@@ -30,12 +31,11 @@ const EDUCATION_HISTORY = [
 ];
 
 const FILES = [
-    { name: 'CURICULUM VITAE', size: '29 KB',  date: 'Updated 2025', route: '/cv' },
-    { name: 'PORTFOLIO', size: '1.9 MB', date: 'Updated 2025', route: '/portfolio' },
+    { name: 'CURRICULUM VITAE', size: '29 KB',  date: 'Updated 2026', route: '/cv' },
+    { name: 'PORTFOLIO', size: '1.9 MB', date: 'Updated 2026', route: '/portfolio' },
 ];
 
 const TAGS = [
-    'Organized', 'Protective', 'Practical', 'Hardworking', 'Passionate', 'Punctual',
     'Figma', 'C++', 'C#', 'CSS', 'Vue.JS', 'Laravel', 'NestJS', 'Next.JS',
     'React.JS', 'SwiftUI', 'Flutter', 'JavaScript', 'Microsoft Word',
     'Microsoft Excel', 'Illustrator', 'Premiere Pro', 'Photoshop',
@@ -51,9 +51,8 @@ const AboutPage = () => {
     return (
         <Page>
             <Header>
-                <Eyebrow>{'// 01 — About'}</Eyebrow>
-                <Title><RevealWords>Get to know</RevealWords> <RevealWords as="span" className="grad" delay={0.25}>me</RevealWords></Title>
-                <Sub>Programmer · UI / UX enthusiast · Lifelong learner</Sub>
+                <Title><RevealWords>About</RevealWords> <RevealWords as="span" className="grad" delay={0.25}>me</RevealWords></Title>
+                <Sub>Application developer from Ciawi, Bogor, working in Jakarta.</Sub>
             </Header>
 
             <Grid>
@@ -70,8 +69,8 @@ const AboutPage = () => {
                         <Avatar src={require('../assets/casual.JPG')} alt="Profile" />
                     </AvatarWrap>
                     <Name>SUHILMAN</Name>
-                    <Role>Programmer</Role>
-                    <Quote>"Crafting digital experiences that simplify lives — one component at a time."</Quote>
+                    <Role>Application Developer</Role>
+                    <Quote>"I design the screen first, then write the code behind it."</Quote>
 
                     <InfoList>
                         <InfoItem><strong>Age</strong><span>25</span></InfoItem>
@@ -100,8 +99,8 @@ const AboutPage = () => {
                 <Details>
                     <Row>
                         {[
-                            { title: 'Formal Skills',       data: FORMAL_SKILLS,       gradient: 'var(--gradient-primary)' },
-                            { title: 'Professional Skills', data: PROFESSIONAL_SKILLS, gradient: 'var(--gradient-secondary)' },
+                            { title: 'Soft Skills',      data: SOFT_SKILLS,      gradient: 'var(--gradient-primary)' },
+                            { title: 'Technical Skills', data: TECHNICAL_SKILLS, gradient: 'var(--gradient-secondary)' },
                         ].map((sec, idx) => (
                             <Tilt key={sec.title} max={6} scale={1.02}>
                                 <Card
@@ -118,12 +117,18 @@ const AboutPage = () => {
                                                 <span>{s.name}</span>
                                                 <em>{s.level}%</em>
                                             </SkillHead>
-                                            <ProgressTrack>
+                                            {/* The full-width track is what gets observed: the fill
+                                                starts at width 0, and a zero-area element is an
+                                                unreliable IntersectionObserver target. */}
+                                            <ProgressTrack
+                                                as={motion.div}
+                                                initial="hidden"
+                                                whileInView="shown"
+                                                viewport={viewport}
+                                            >
                                                 <ProgressFill
                                                     as={motion.div}
-                                                    initial={{ width: 0 }}
-                                                    whileInView={{ width: `${s.level}%` }}
-                                                    viewport={viewport}
+                                                    variants={{ hidden: { width: 0 }, shown: { width: `${s.level}%` } }}
                                                     transition={{ duration: 1.1, delay: 0.2 + i * 0.1, ease: [0.16, 1, 0.3, 1] }}
                                                     style={{ background: sec.gradient }}
                                                 />
@@ -200,14 +205,6 @@ const Page = styled.div`
 const Header = styled.div`
     text-align: center;
     margin-bottom: 56px;
-`;
-const Eyebrow = styled.div`
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.2em;
-    color: var(--tittle-color);
-    margin-bottom: 12px;
-    text-transform: uppercase;
 `;
 const Title = styled.h2`
     font-size: clamp(2rem, 4.5vw, 3.5rem);
@@ -375,10 +372,11 @@ const Skill = styled.div`
 const SkillHead = styled.div`
     display: flex;
     justify-content: space-between;
+    gap: 12px;
     margin-bottom: 6px;
-    font-size: 13px;
+    font-size: 14px;
     span { color: var(--text-color); font-weight: 500; }
-    em   { color: var(--text-muted); font-family: var(--font-mono); font-style: normal; font-size: 12px; }
+    em   { color: var(--text-muted); font-family: var(--font-mono); font-style: normal; font-size: 12px; flex-shrink: 0; }
 `;
 const ProgressTrack = styled.div`
     height: 6px;

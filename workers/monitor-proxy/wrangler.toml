@@ -1,0 +1,11 @@
+name = "suhilmanartz-monitor-proxy"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Origins allowed to read the feeds from a browser (comma-separated, exact match).
+ALLOWED_ORIGINS = "https://suhilman.github.io,http://localhost:3000"
+
+# Optional secrets (set with `npx wrangler secret put <NAME>`, never commit them):
+#   OPENSKY_CLIENT_ID, OPENSKY_CLIENT_SECRET  raise the OpenSky anonymous quota
+#   CF_RADAR_TOKEN                            enables /attacks (Cloudflare Radar)

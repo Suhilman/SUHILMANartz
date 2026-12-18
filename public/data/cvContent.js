@@ -6,8 +6,9 @@
  * differently.
  */
 export default {
-  name: 'SUHILMAN',
+  name: 'Suhilman',
   role: 'Application Developer',
+  status: 'Open to new roles',
   avatarSrc: 'suhilman.jpg',
   portfolioUrl: 'https://suhilman.github.io/SUHILMANartz/',
 
@@ -21,19 +22,20 @@ export default {
   ],
 
   professionalSkills: [
-    { name: 'React / Next.js / Vue.js', pct: 90 },
-    { name: 'Dart / Flutter / Frog', pct: 80 },
-    { name: 'PostgreSQL / MySQL / MongoDB', pct: 78 },
-    { name: 'UI/UX Design (Figma)', pct: 75 },
-    { name: 'Laravel / Node.js / PHP', pct: 65 },
-    { name: 'Swift / React Native', pct: 60 },
+    { name: 'React / Next.js / Vue.js' },
+    { name: 'Dart / Flutter / Frog' },
+    { name: 'PostgreSQL / MySQL / MongoDB' },
+    { name: 'UI/UX Design (Figma)' },
+    { name: 'Laravel / Node.js / PHP' },
+    { name: 'Python / Rust' },
+    { name: 'Swift / React Native' },
   ],
 
   softSkills: [
-    { name: 'Communication', pct: 90 },
-    { name: 'System Analysis', pct: 90 },
-    { name: 'Problem Solving', pct: 85 },
-    { name: 'Algorithm & Logic', pct: 80 },
+    { name: 'Communication' },
+    { name: 'System Analysis' },
+    { name: 'Problem Solving' },
+    { name: 'Algorithm & Logic' },
   ],
 
   languages: [
@@ -41,25 +43,14 @@ export default {
     { name: 'English', level: 'Professional' },
   ],
 
-  eyebrow: '// CURRICULUM VITAE',
-  title: 'Application Developer',
-  tag: '5+ yrs · 10+ shipped · Available',
-
-  kpis: [
-    { n: '5+', label: 'Years\nExperience' },
-    { n: '10+', label: 'Projects\nShipped' },
-    { n: '3', label: 'Industries\nServed' },
-    { n: '24/7', label: 'Used in\nProduction' },
-  ],
-
   profile: [
-    { text: 'App Developer with ', strong: false },
+    { text: 'Application developer with ', strong: false },
     { text: '5+ years', strong: true },
-    { text: ' of experience shipping digital products across satellite telecommunications, POS, CRM, and internal platforms. Specialized in ', strong: false },
+    { text: ' of building products for satellite telecom, retail POS, CRM, and internal teams. I work mostly in ', strong: false },
     { text: 'React, Next.js, Vue.js, and Flutter', strong: true },
-    { text: ' — currently focused on full-stack Dart (Flutter + Frog + PostgreSQL). Led UI/UX development of the Network Monitoring System dashboard used daily by the ', strong: false },
+    { text: ', and lately full-stack with Flutter, Frog, and PostgreSQL. I led the UI/UX of the network monitoring dashboard that the ', strong: false },
     { text: 'BAKTI KOMINFO', strong: true },
-    { text: ' team running the SATRIA-1 satellite HUB.', strong: false },
+    { text: ' team uses every day to run the SATRIA-1 satellite HUB.', strong: false },
   ],
 
   jobs: [
@@ -70,13 +61,13 @@ export default {
       location: 'Jakarta, Indonesia',
       bullets: [
         [{ text: 'MAHAPATIH Human Affiliation, Profiling, and Target Intelligence Hub.', strong: true }, { text: ' surveillance-massal/profiling manusia untuk kepentingan intelijen-militer', strong: false }],
-        [{ text: 'NADIA — NMS for SATRIA-1 Satellite HUB (BAKTI KOMINFO, Jayapura):', strong: true }, { text: ' mobile & web monitoring, integrated FORTIGATE, HUAWEI Core Switch, HPE ProLiant.', strong: false }],
-        [{ text: 'VIONA — Multi-HUB NMS (Jayapura, Manokwari, Timika):', strong: true }, { text: ' unified topology, alert routing, device status across 3 regions.', strong: false }],
-        [{ text: 'LOOKUP MY IP', strong: true }, { text: ' internal monitoring tool: built an application to track detailed device IP, geolocation, and network data; maintained AWS, weekly progress reports to BAKTI KOMINFO.', strong: false }],
-        [{ text: 'ARTZ HR', strong: true }, { text: ' — end-to-end HR platform (attendance, payroll, leave, directory) with RBAC, audit logs, Flutter mobile + web client.', strong: false }],
-        [{ text: 'BDI Chat', strong: true }, { text: ' — real-time messaging (channels, DMs, file sharing) over WebSocket with PostgreSQL full-text search & offline cache.', strong: false }],
-        [{ text: 'ELARA — Enterprise Logic, Analytics & Responsiveness Assistant:', strong: true }, { text: ' AI chat assistant for reasoning, drafting, planning, and Q&A across text, documents, sheets, and slides.', strong: false }],
-        [{ text: 'Benggala — Monitoring Pengadaan · LKPP:', strong: true }, { text: ' real-time procurement monitoring dashboard tracking tender methods and budget allocation for Indonesia’s national procurement agency.', strong: false }],
+        [{ text: 'NADIA · NMS for the SATRIA-1 Satellite HUB (BAKTI KOMINFO, Jayapura):', strong: true }, { text: ' led the UI/UX and built the web and mobile monitoring apps in Next.js and MUI, merging FortiGate, Huawei core switch, and HPE ProLiant data into one dashboard for the HUB operators.', strong: false }],
+        [{ text: 'VIONA · Multi-HUB NMS (Jayapura, Manokwari, Timika):', strong: true }, { text: ' extended monitoring from 1 to 3 satellite HUBs in Next.js and MUI, with a topology map and alert routing that show every region’s device status in one view.', strong: false }],
+        [{ text: 'LOOKUP MY IP:', strong: true }, { text: ' built a NOC tool in React and Node.js that tracks device IPs, geolocation, and network data; ran its AWS infrastructure and reported to BAKTI KOMINFO weekly.', strong: false }],
+        [{ text: 'ARTZ HR:', strong: true }, { text: ' built a full-stack HR platform in Flutter, Dart Frog, and PostgreSQL: 4 modules (attendance, payroll, leave, directory), role-based access, and audit logs on mobile and web.', strong: false }],
+        [{ text: 'BDI Chat:', strong: true }, { text: ' built real-time team chat in Flutter and Dart Frog over WebSocket, with channels, DMs, file sharing, PostgreSQL full-text search, and offline reading.', strong: false }],
+        [{ text: 'ELARA · Enterprise Logic, Analytics & Responsiveness Assistant:', strong: true }, { text: ' built an AI chat assistant in Next.js that helps users draft, plan, and get answers from text, documents, sheets, and slides.', strong: false }],
+        [{ text: 'Benggala · Monitoring Pengadaan, LKPP:', strong: true }, { text: ' built a real-time Next.js dashboard for Indonesia’s national procurement agency that tracks tender methods, budget allocation, and top government work units nationwide.', strong: false }],
       ],
       tech: 'JavaScript · Next.js · MUI · Dart · Flutter · Frog · PostgreSQL · WebSocket · JWT · Cloudflare · AWS · GitHub · Figma · Google Maps API',
     },
@@ -86,9 +77,9 @@ export default {
       role: 'Front End Developer',
       location: 'Bandung, Indonesia',
       bullets: [
-        [{ text: 'BeetPOS & BeetClinic', strong: true }, { text: ' — designed UI/UX, built back-office, integrated Tokopedia, Shopee & QRIS; fixed payment-method bugs.', strong: false }],
-        [{ text: 'CRM MRT', strong: true }, { text: ' — designed and developed the CRM, payment integration, role-based dashboards, customer activity timeline.', strong: false }],
-        [{ text: 'Code reviews, staging/production deployments, cross-functional collaboration.', strong: false }],
+        [{ text: 'BeetPOS & BeetClinic:', strong: true }, { text: ' designed the UI/UX in Figma and built the back-offices in React and Vue.js; integrated Tokopedia, Shopee, and QRIS so merchants handle 2 marketplaces and QR payments from one system.', strong: false }],
+        [{ text: 'CRM MRT:', strong: true }, { text: ' designed and built a CRM in Vue.js and Vuetify with payment integration, role-based dashboards, and a customer activity timeline, giving staff one place to follow each customer.', strong: false }],
+        [{ text: 'Reviewed code, fixed payment-method bugs, and ran staging and production releases together with the product and back-end teams.', strong: false }],
       ],
       tech: 'React.js · Vue.js · Vuetify · REST API · Figma · Photoshop · GitHub',
     },
@@ -98,8 +89,8 @@ export default {
       role: 'Full Stack Developer',
       location: 'Bogor, Indonesia',
       bullets: [
-        [{ text: 'Built a cashier app with real-time chat via WebSocket; designed for low latency & high availability.', strong: false }],
-        [{ text: 'Deployed to staging & production; iterated based on store-operator feedback.', strong: false }],
+        [{ text: 'Built a cashier app in Laravel, MySQL, and jQuery with real-time WebSocket chat that keeps the counter and the operations team in sync.', strong: false }],
+        [{ text: 'Deployed to staging and production, then improved the app from store operators’ feedback.', strong: false }],
       ],
       tech: 'Bootstrap · Laravel · MySQL · jQuery',
     },
@@ -114,7 +105,7 @@ export default {
 
   techStack: [
     'React', 'Next.js', 'Vue.js', 'Flutter', 'Dart', 'Frog', 'JavaScript', 'TypeScript',
-    'Node.js', 'Laravel', 'PHP', 'Swift', 'PostgreSQL', 'MySQL', 'MongoDB', 'Docker',
+    'Python', 'Rust', 'Node.js', 'Laravel', 'PHP', 'Swift', 'PostgreSQL', 'MySQL', 'MongoDB', 'Docker',
     'MUI', 'Tailwind', 'Vuetify', 'Figma', 'REST API', 'WebSocket', 'JWT', 'Cloudflare',
     'AWS', 'GitHub',
   ],

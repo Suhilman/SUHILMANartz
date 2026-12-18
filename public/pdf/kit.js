@@ -27,7 +27,7 @@ const CHIP_PX_PER_MM = 300 / 25.4;
 
 export const COLORS = {
   dark: '#07070d', dark2: '#11111c', dark3: '#13131f',
-  cyan: '#00f0ff', violet: '#b14aff', pink: '#ff5b94',
+  cyan: '#5cc8d6', violet: '#9b87f5', pink: '#e8789b',
   text: '#0f172a', muted: '#475569', hairline: '#e2e8f0',
   whiteT: '#e8e9f3', mutedDark: '#8b8da3',
   green: '#22c55e',
@@ -36,15 +36,14 @@ export const COLORS = {
 // Both --gradient and --gradient-2 in the CSS are 135deg.
 export const GRADIENT_ANGLE = 135;
 export const GRADIENT = [
-  { stop: 0, color: '#00f0ff' },
-  { stop: 0.5, color: '#b14aff' },
-  { stop: 1, color: '#ff5b94' },
+  { stop: 0, color: '#5cc8d6' },
+  { stop: 1, color: '#5cc8d6' },
 ];
 export const GRADIENT_2 = [
-  { stop: 0, color: '#00f0ff' },
-  { stop: 1, color: '#b14aff' },
+  { stop: 0, color: '#5cc8d6' },
+  { stop: 1, color: '#9b87f5' },
 ];
-export const CONIC_RING = ['#00f0ff', '#b14aff', '#ff5b94', '#00f0ff'];
+export const CONIC_RING = ['#5cc8d6', '#5cc8d6'];
 
 const FONT_FILES = {
   'body:regular': 'HankenGrotesk-Regular.ttf',

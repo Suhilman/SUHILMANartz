@@ -16,6 +16,8 @@ import {
   SiVuedotjs,
   SiJavascript,
   SiTypescript,
+  SiPython,
+  SiRust,
   SiMongodb,
   SiXampp,
   SiExpress,
@@ -42,6 +44,8 @@ export const techStack = [
   { icon: <SiVuedotjs />, name: 'Vue.js' },
   { icon: <SiJavascript />, name: 'JavaScript' },
   { icon: <SiTypescript />, name: 'TypeScript' },
+  { icon: <SiPython />, name: 'Python' },
+  { icon: <SiRust />, name: 'Rust' },
   { icon: <FaLaravel />, name: 'Laravel' },
   { icon: <FaNodeJs />, name: 'Node.js' },
   { icon: <SiExpress />, name: 'Express.js' },
@@ -325,4 +329,4 @@ export const cogIcons = [
   { component: StyledCogIcon2, size: 50, top: '85%', left: '9%' },
 ];
 
-export const platforms = ['IOS', 'Android', 'MacOS', 'Web', 'Desktop'];
+export const platforms = ['iOS', 'Android', 'macOS', 'Web', 'Desktop'];

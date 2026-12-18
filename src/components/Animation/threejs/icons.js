@@ -9,15 +9,15 @@ import React from 'react';
 const defs = (id) => (
   <defs>
     <linearGradient id={`${id}-a`} x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stopColor="#00f0ff" />
+      <stop offset="0%" stopColor="#5cc8d6" />
       <stop offset="100%" stopColor="#0a6fb0" />
     </linearGradient>
     <linearGradient id={`${id}-b`} x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stopColor="#b14aff" />
+      <stop offset="0%" stopColor="#9b87f5" />
       <stop offset="100%" stopColor="#5a1f99" />
     </linearGradient>
     <linearGradient id={`${id}-c`} x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stopColor="#ff5b94" />
+      <stop offset="0%" stopColor="#e8789b" />
       <stop offset="100%" stopColor="#99264f" />
     </linearGradient>
   </defs>
@@ -85,5 +85,15 @@ export const OceanIcon3D = ({ size = 18 }) => (
     <path d="M12 8 L20 12 M20 8 L12 12 M16 6 V14" stroke="#dffcff" strokeWidth="0.7" opacity="0.8" />
     <path d="M2 18 Q8 14 16 18 T30 18 V29 H2 Z" fill="url(#oc-b)" opacity="0.5" />
     <path d="M2 22 Q8 18 16 22 T30 22 V29 H2 Z" fill="url(#oc-a)" opacity="0.55" />
+  </svg>
+);
+
+export const ParticlesIcon3D = ({ size = 18 }) => (
+  <svg width={size} height={size} viewBox="0 0 32 32" fill="none">
+    {defs('pm')}
+    {[[16, 4, 2.2], [9, 8, 1.6], [23, 8, 1.8], [5, 15, 1.3], [27, 15, 1.4], [12, 14, 2.4], [20, 14, 2], [16, 20, 2.6],
+      [8, 22, 1.5], [24, 22, 1.7], [12, 27, 1.3], [20, 27, 1.5], [16, 11, 1.2]].map(([cx, cy, r], i) => (
+      <circle key={i} cx={cx} cy={cy} r={r} fill={i % 3 === 0 ? 'url(#pm-b)' : 'url(#pm-a)'} opacity={0.55 + (r / 2.6) * 0.45} />
+    ))}
   </svg>
 );

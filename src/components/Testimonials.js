@@ -8,15 +8,14 @@ const TESTIMONIALS = [
   {
     quote: 'Suhilman built our satellite network monitoring dashboard with high precision and a UI that makes it easy for our team to work around the clock. The result exceeded expectations.',
     name: 'Rangga Pratama',
-    email: 'rangga.p@bisdata.co.id',
     role: 'Engineering Lead · PT. BIS DATA INDONESIA',
+    project: 'NADIA · SATRIA-1 network monitoring',
     avatar: 'R',
     color: 'var(--gradient-primary)',
   },
   {
     quote: 'Quick communication, clean code, and always prioritizes user experience. One of the best front-end engineers we have ever collaborated with.',
     name: 'Dewi Anggraini',
-    email: 'dewi.a@lifetech.id',
     role: 'Product Manager · PT. Life Tech Tanpa Batas',
     avatar: 'D',
     color: 'var(--gradient-secondary)',
@@ -24,42 +23,40 @@ const TESTIMONIALS = [
   {
     quote: 'From ideation to production deploy, everything is handled with a professional attitude. Features ship on time and the documentation is clean.',
     name: 'Bagus Setiawan',
-    email: 'bagus@beetpos.com',
     role: 'Product Owner · BeetPOS / BeetClinic',
+    project: 'BeetPOS & BeetClinic back-office',
     avatar: 'B',
-    color: 'linear-gradient(135deg, #ff5b94, #00f0ff)',
+    color: 'linear-gradient(135deg, #e8789b, #5cc8d6)',
   },
   {
     quote: 'He turned a complex full-stack Dart project into something maintainable and elegant. The HR platform he delivered is rock-solid and a joy to use.',
     name: 'Putri Lestari',
-    email: 'putri.l@bisdata.co.id',
     role: 'HR Operations · PT. BIS DATA INDONESIA',
+    project: 'ARTZ HR · Flutter + Frog',
     avatar: 'P',
-    color: 'linear-gradient(135deg, #00f0ff, #b14aff)',
+    color: 'linear-gradient(135deg, #5cc8d6, #9b87f5)',
   },
   {
     quote: 'A rare engineer who genuinely cares about design detail. The dashboards are not just functional, they look stunning and load fast.',
     name: 'Andi Nugroho',
-    email: 'andi.nugroho@gmail.com',
     role: 'UI/UX Designer · Freelance Collaboration',
     avatar: 'A',
-    color: 'linear-gradient(135deg, #b14aff, #ff5b94)',
+    color: 'linear-gradient(135deg, #9b87f5, #e8789b)',
   },
   {
     quote: 'Reliable, fast, and proactive. He anticipated edge cases we never thought of and shipped a flawless POS integration with Tokopedia and Shopee.',
     name: 'Maya Kusuma',
-    email: 'maya.k@lifetech.id',
     role: 'Project Lead · PT. Life Tech Tanpa Batas',
+    project: 'BeetPOS · Tokopedia & Shopee integration',
     avatar: 'M',
-    color: 'linear-gradient(135deg, #00f0ff, #22c55e)',
+    color: 'linear-gradient(135deg, #5cc8d6, #22c55e)',
   },
   {
     quote: 'Working with Suhilman felt effortless. Great attitude, sharp problem-solving, and always delivers more than asked. Highly recommended.',
     name: 'Reza Maulana',
-    email: 'reza.maulana@outlook.com',
     role: 'Startup Founder · Client',
     avatar: 'R',
-    color: 'linear-gradient(135deg, #ff5b94, #b14aff)',
+    color: 'linear-gradient(135deg, #e8789b, #9b87f5)',
   },
 ];
 
@@ -78,7 +75,6 @@ const Testimonials = () => {
   return (
     <Section>
       <Header>
-        <Eyebrow>{'// 07 — Voices'}</Eyebrow>
         <Title>What people <span>say</span></Title>
       </Header>
 
@@ -98,7 +94,8 @@ const Testimonials = () => {
               <Avatar style={{ background: t.color }}>{t.avatar}</Avatar>
               <PersonInfo>
                 <strong>{t.name}</strong>
-                {t.email && <Email>{t.email}</Email>}
+                <RoleLine>{t.role}</RoleLine>
+                {t.project && <small>Project: {t.project}</small>}
               </PersonInfo>
             </Person>
           </motion.div>
@@ -128,13 +125,6 @@ const Section = styled.section`
   @media (max-width: 768px) { padding: 60px 5vw; }
 `;
 const Header = styled.div` text-align: center; margin-bottom: 32px; `;
-const Eyebrow = styled.div`
-  font-family: var(--font-mono);
-  font-size: 12px; letter-spacing: 0.2em;
-  color: var(--tittle-color);
-  margin-bottom: 12px;
-  text-transform: uppercase;
-`;
 const Title = styled.h2`
   font-size: clamp(2rem, 4.5vw, 3.5rem);
   font-weight: 700;
@@ -192,14 +182,11 @@ const PersonInfo = styled.div`
   strong { display: block; font-size: 14px; color: var(--text-color); }
   small  { display: block; margin-top: 3px; font-size: 12px; color: var(--tittle-color); font-family: var(--font-mono); }
 `;
-const Email = styled.span`
+const RoleLine = styled.span`
   display: block;
-  margin-top: 1px;
-  font-size: 11px;
-  font-family: var(--font-mono);
+  margin-top: 2px;
+  font-size: 12px;
   color: var(--text-muted);
-  opacity: 0.45;
-  letter-spacing: 0.02em;
 `;
 const Nav = styled.div`
   display: flex; align-items: center; justify-content: space-between;

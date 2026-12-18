@@ -6,8 +6,8 @@ import { Tilt } from './fx';
 const STATS = [
   { value: 5,   suffix: '+',  label: 'Years Experience',  color: 'var(--accent-1)' },
   { value: 30,  suffix: '+',  label: 'Projects Shipped',  color: 'var(--accent-2)' },
-  { value: 3,   suffix: '',   label: 'Companies Worked',  color: 'var(--accent-3)' },
-  { value: 20,  suffix: '+',  label: 'Tech Stack Mastered', color: 'var(--accent-1)' },
+  { value: 3,   suffix: '',   label: 'Companies',  color: 'var(--accent-3)' },
+  { value: 20,  suffix: '+',  label: 'Technologies Used', color: 'var(--accent-1)' },
 ];
 
 const Counter = ({ to, suffix, color, start }) => {

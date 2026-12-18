@@ -74,57 +74,54 @@ const EXPERIENCES = [
         period: '08/2023 – Present',
         positions: [
             {
-                title: 'Network Monitoring System — HUB Satelit SATRIA-1 BAKTI KOMINFO (Jayapura)',
+                title: 'NADIA · Network Monitoring System, SATRIA-1 Satellite HUB (BAKTI KOMINFO, Jayapura)',
                 bullets: [
-                    'Mobile & Web Development',
-                    'UI/UX Design',
-                    'Device data analysis (FORTIGATE, HUAWEI SWITCH CORE, HPE Proliant) in Jayapura',
-                    'Implementation of NADIA App',
-                    'User research, usability testing & collaboration with back-end team',
-                    'JWT & REST API implementation, Scrum SDLC',
+                    'Designed the UI/UX and built the NADIA web and mobile apps in Next.js and MUI',
+                    'Pulled device data from FortiGate firewalls, Huawei core switches, and HPE ProLiant servers into one monitoring view',
+                    'Ran user research and usability tests with operators, then worked through the findings with the back-end team',
+                    'Implemented JWT auth and the REST API layer, shipped in Scrum sprints',
                 ],
                 tech: 'JavaScript, Next.js, MUI, Cloudflare, Termius, GitHub, Figma, Photoshop, Google Maps API, REST API',
             },
             {
-                title: 'Network Monitoring System — HUB BAKTI KOMINFO (Jayapura, Manokwari, Timika)',
+                title: 'VIONA · Multi-HUB Network Monitoring (Jayapura, Manokwari, Timika)',
                 bullets: [
-                    'Mobile & Web Development',
-                    'UI/UX Design',
-                    'Device data analysis (FORTIGATE, HUAWEI SWITCH CORE, HPE Proliant)',
-                    'Implementation of VIONA App',
-                    'JWT & REST API implementation, Scrum SDLC',
+                    'Extended network monitoring from one satellite HUB to three, with one device-status view across the regions',
+                    'Designed the UI/UX and built the web and mobile apps in Next.js and MUI',
+                    'Mapped FortiGate, Huawei, and HPE device data into topology and alert views',
+                    'Implemented JWT auth and REST APIs, shipped in Scrum sprints',
                 ],
                 tech: 'JavaScript, Next.js, MUI, Cloudflare, Termius, GitHub, Figma, REST API',
             },
             {
-                title: 'LOOKUP IP — Internal NOC',
+                title: 'LOOKUP IP · Internal NOC tool',
                 bullets: [
-                    'Create new feature LNM (Landscape Monitoring System)',
-                    'Monitor & maintain AWS infrastructure',
-                    'Weekly meeting & progress report to Bakti Kominfo',
-                    'Fix bugs in VionaApp, deploy to staging & production',
+                    'Built the LNM (Landscape Monitoring System) module for tracking device IPs, geolocation, and network data',
+                    'Monitored and maintained the AWS infrastructure',
+                    'Fixed bugs in VionaApp and deployed to staging and production',
+                    'Reported progress to BAKTI KOMINFO in weekly meetings',
                 ],
                 tech: 'Node.js, React.js, Termius, Google Maps API, REST API, GitHub',
             },
             {
-                title: 'ARTZ HR — Internal Human Resource Platform',
+                title: 'ARTZ HR · Internal HR platform',
                 bullets: [
-                    'Built end-to-end HR platform: attendance, payroll, leave & employee directory',
-                    'Designed RESTful backend in Dart with the Frog framework',
-                    'PostgreSQL schema design, migrations & query optimization',
-                    'Cross-platform Flutter mobile + web client',
-                    'JWT authentication, role-based access control & audit logs',
+                    'Built an HR platform covering attendance, payroll, leave, and the employee directory',
+                    'Wrote the REST back end in Dart with the Frog framework',
+                    'Designed the PostgreSQL schema and migrations, and optimized the queries',
+                    'Built one Flutter client for both mobile and web',
+                    'Added JWT auth, role-based access control, and audit logs',
                 ],
                 tech: 'Dart, Flutter, Frog, PostgreSQL, REST API, Figma, GitHub',
             },
             {
-                title: 'BDI Chat — Internal Real-Time Messaging',
+                title: 'BDI Chat · Internal team messaging',
                 bullets: [
-                    'Real-time chat for internal team with channels, DMs & file sharing',
-                    'Backend with Dart + Frog over WebSocket for low-latency messaging',
-                    'PostgreSQL for persistence with full-text search',
-                    'Flutter client (mobile + desktop) with offline cache',
-                    'Push notifications & read-receipts',
+                    'Built real-time team chat with channels, DMs, and file sharing',
+                    'Wrote the Dart + Frog back end over WebSocket to keep message latency low',
+                    'Stored messages in PostgreSQL with full-text search',
+                    'Built the Flutter client for mobile and desktop, with an offline cache',
+                    'Added push notifications and read receipts',
                 ],
                 tech: 'Dart, Flutter, Frog, WebSocket, PostgreSQL, REST API, GitHub',
             },
@@ -136,26 +133,26 @@ const EXPERIENCES = [
         period: '08/2021 – 08/2023',
         positions: [
             {
-                title: 'POS (Point of Sale) — BeetPOS',
+                title: 'BeetPOS · Point of sale',
                 bullets: [
-                    'UI/UX design & develop Backoffice BeetPOS App',
-                    'Fix payment method issues',
-                    'Integrate with Tokopedia, Shopee, QRIS',
-                    'Code review & deploy to production',
+                    'Designed the UI/UX and built the BeetPOS back-office in React',
+                    'Integrated Tokopedia, Shopee, and QRIS payments',
+                    'Tracked down and fixed payment-method bugs',
+                    'Reviewed code and handled production deploys',
                 ],
                 tech: 'React.js, REST API, Figma, Photoshop, GitHub',
             },
             {
-                title: 'POS (Point of Sale) — BeetClinic',
+                title: 'BeetClinic · Clinic POS',
                 bullets: [
-                    'UI/UX design & develop BeetClinic App',
-                    'Integrate marketplace & QRIS payment',
+                    'Designed the UI/UX and built the BeetClinic app in Vue.js and Vuetify',
+                    'Integrated marketplace sync and QRIS payments',
                 ],
                 tech: 'Vue.js, Vuetify, REST API, Figma, GitHub',
             },
             {
-                title: 'CRM — MRT',
-                bullets: ['UI/UX design & develop MRT App', 'Integrate marketplace & payment'],
+                title: 'CRM MRT',
+                bullets: ['Designed the UI/UX and built the MRT CRM in Vue.js', 'Integrated marketplace and payment services'],
                 tech: 'Vue.js, Vuetify, REST API, Figma, GitHub',
             },
         ],
@@ -166,11 +163,11 @@ const EXPERIENCES = [
         period: '12/2020 – 03/2021',
         positions: [
             {
-                title: 'Cashier — Cashier Cave Laundry',
+                title: 'Cave Laundry · Cashier app',
                 bullets: [
-                    'Built cashier app with real-time chat via WebSocket',
-                    'Deploy to staging & production',
-                    'Design low-latency, high-availability app',
+                    'Built the cashier app in Laravel, with real-time WebSocket chat between the counter and operations',
+                    'Designed it for low latency and high availability',
+                    'Deployed to staging and production',
                 ],
                 tech: 'Bootstrap, Laravel, MySQL, jQuery',
             },
@@ -256,9 +253,8 @@ const Experience = ({ isDarkMode }) => {
     return (
         <Page>
             <Header>
-                <Eyebrow>{'// 02 — Experience'}</Eyebrow>
                 <Title><RevealWords>Where I've</RevealWords> <RevealWords as="span" className="grad" delay={0.25}>worked</RevealWords></Title>
-                <Sub>Building scalable apps across telco, satellite, POS & laundry domains.</Sub>
+                <Sub>Since 2020: satellite network monitoring, retail and clinic POS, a CRM, and a laundry cashier app.</Sub>
             </Header>
 
             <Panel
@@ -286,7 +282,7 @@ const Experience = ({ isDarkMode }) => {
                                 </Marker>
                             )}
                             {routeCoordinates.length > 0 && (
-                                <Polyline positions={routeCoordinates} color={isDarkMode ? '#00f0ff' : '#0066ff'} weight={4} opacity={0.85} />
+                                <Polyline positions={routeCoordinates} color={isDarkMode ? '#5cc8d6' : '#0066ff'} weight={4} opacity={0.85} />
                             )}
                             {userLocation && <AutoFitBounds userLocation={userLocation} CENTER_POSITION={CENTER_POSITION} />}
                             {userLocation && <BackToCenterButton center={userLocation} />}
@@ -308,7 +304,6 @@ const Experience = ({ isDarkMode }) => {
             >
                 <PanelTitle><FaBriefcase /> Career</PanelTitle>
                 <TimelineWrap>
-                    <TimelineLine />
                     {EXPERIENCES.map((exp, idx) => (
                         <TLItem
                             key={idx}
@@ -318,7 +313,7 @@ const Experience = ({ isDarkMode }) => {
                             viewport={{ once: true, amount: 0.2 }}
                             transition={{ duration: 0.5, delay: idx * 0.08 }}
                         >
-                            <TLDot>{idx + 1}</TLDot>
+                            <TLDot $current={/present/i.test(exp.period)}>{idx + 1}</TLDot>
                             <JobCard>
                                 <JobHeader onClick={() => toggleSection(idx)}>
                                     <div style={{ flex: 1, minWidth: 0 }}>
@@ -380,14 +375,6 @@ const Page = styled.div`
     @media (max-width: 768px) { padding: 80px 5vw 60px; }
 `;
 const Header = styled.div` text-align: center; margin-bottom: 56px; `;
-const Eyebrow = styled.div`
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.2em;
-    color: var(--tittle-color);
-    margin-bottom: 12px;
-    text-transform: uppercase;
-`;
 const Title = styled.h2`
     font-size: clamp(2rem, 4.5vw, 3.5rem);
     font-weight: 700;
@@ -472,45 +459,48 @@ const TimelineWrap = styled.div`
     padding-left: 64px;
     @media (max-width: 768px) { padding-left: 46px; }
 `;
-const TimelineLine = styled.div`
-    position: absolute;
-    top: 12px; bottom: 12px;
-    /* dot center (settled): padding-left(64) + dot left(-56) + radius(22) = 30 → line at 29 (2px) */
-    left: 29px;
-    width: 2px;
-    background: linear-gradient(180deg, var(--accent-1), var(--accent-2), var(--accent-3));
-    border-radius: 999px;
-    box-shadow: 0 0 12px var(--accent-glow);
-    /* mobile: padding(46) + dot left(-40) + radius(16) = 22 → line at 21 (2px) */
-    @media (max-width: 768px) { left: 21px; }
-`;
+/* One connector per step, from this dot's centre to the next dot's centre. A single
+   full-height line used to start above dot 1 and run past the last dot (all the way
+   down an expanded last card). Desktop: dot top 20 + radius 22 = 42, item gap 22.
+   Mobile: dot top 16 + radius 16 = 32. */
 const TLItem = styled.div`
     position: relative;
     margin-bottom: 22px;
     &:last-child { margin-bottom: 0; }
+    &:not(:last-child)::before {
+        content: '';
+        position: absolute;
+        left: -35px;
+        top: 42px;
+        bottom: -64px;
+        width: 2px;
+        border-radius: 2px;
+        background: var(--glass-border-strong);
+    }
+    @media (max-width: 768px) {
+        &:not(:last-child)::before { left: -25px; top: 32px; bottom: -54px; }
+    }
 `;
+/* Current job: filled accent dot with a soft ring. Past jobs: outlined. */
 const TLDot = styled.div`
     position: absolute;
     top: 20px;
     left: -56px;
     width: 44px; height: 44px;
     border-radius: 50%;
-    background: var(--gradient-primary);
-    color: #fff;
     display: flex; align-items: center; justify-content: center;
     font-family: var(--font-mono);
-    font-size: 15px; font-weight: 700;
-    border: 4px solid var(--body-bg-color);
-    box-shadow: 0 0 0 1.5px var(--accent-1), 0 6px 20px var(--accent-glow);
+    font-size: 14px; font-weight: 600;
+    background: ${({ $current }) => ($current ? 'var(--accent-1)' : 'var(--card-bg-solid)')};
+    color: ${({ $current }) => ($current ? 'var(--body-bg-color)' : 'var(--tittle-color)')};
+    border: 1.5px solid var(--accent-1);
+    box-shadow: 0 0 0 4px var(--body-bg-color)${({ $current }) => ($current ? ', 0 0 0 8px var(--accent-glow)' : '')};
     z-index: 2;
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    ${TLItem}:hover & { transform: scale(1.08) rotate(-4deg); }
     @media (max-width: 768px) {
         width: 32px; height: 32px;
         left: -40px;
         top: 16px;
         font-size: 12px;
-        border-width: 3px;
     }
 `;
 
