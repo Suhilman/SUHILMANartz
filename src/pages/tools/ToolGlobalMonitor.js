@@ -7,7 +7,7 @@ const ToolGlobalMonitor = () => (
   <ToolShell
     title="Global Monitor"
     icon={<FaGlobeAsia />}
-    subtitle="Live globe: earthquakes, storms, rain radar, wind, satellites, undersea cables"
+    subtitle="Live globe: earthquakes, storms, rain radar, wind, satellites, undersea cables, public CCTV"
     badge="Live data"
     bleed
   >

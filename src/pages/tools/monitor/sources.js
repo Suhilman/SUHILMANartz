@@ -38,11 +38,11 @@ const cached = async (key, maxAgeMs, load) => {
   }
 };
 
-export const request = async (url, as = 'json', timeout = 25000) => {
+export const request = async (url, as = 'json', timeout = 25000, init = {}) => {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeout);
   try {
-    const res = await fetch(url, { signal: ctrl.signal });
+    const res = await fetch(url, { ...init, signal: ctrl.signal });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     // await here so the timeout also covers a body that trickles in
     return await (as === 'text' ? res.text() : res.json());
@@ -109,6 +109,12 @@ export const ATTRIBUTION = [
   'Natural Earth',
   '<a href="https://datasets.wri.org/dataset/globalpowerplantdatabase" target="_blank" rel="noopener">WRI Power Plants</a> (CC BY 4.0)',
   'Mapzen terrain (AWS Open Data)',
+  '<a href="https://tfl.gov.uk/info-for/open-data-users/" target="_blank" rel="noopener">Powered by TfL Open Data</a> · Contains OS data © Crown copyright and database rights',
+  'Caltrans',
+  'Transport Department, <a href="https://data.gov.hk" target="_blank" rel="noopener">DATA.GOV.HK</a>',
+  'Contains information from Traffic Images, <a href="https://data.gov.sg/open-data-licence" target="_blank" rel="noopener">data.gov.sg (Singapore Open Data Licence 1.0)</a>',
+  'Iowa DOT',
+  'City of Austin',
 ];
 
 /* ------------------------------------------------------------------ */

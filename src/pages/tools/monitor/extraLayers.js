@@ -7,10 +7,11 @@
 import {
   CHOKEPOINTS, GDACS_LABEL, GDELT_ROOT, LIVE_NEWS,
   fetchAttacks, fetchAurora, fetchC2, fetchFires, fetchFlights, fetchGdacs, fetchGdelt, fetchMalware,
-  fetchNuclear, fetchNws, fetchOutages, fetchTransit, newsEmbedUrl, newsPageUrl,
+  fetchNuclear, fetchNws, fetchOutages, fetchTransit, newsEmbedUrl,
   fetchShips, fetchPorts, fetchFinnishTrains, vectorAhead,
 } from './feeds';
 import { REDUCED_MOTION } from './meteors';
+import { CCTV_COLORS, fetchCctv } from './cctv';
 import { request } from './sources';
 
 const EMPTY = { type: 'FeatureCollection', features: [] };
@@ -29,7 +30,7 @@ export const FLIGHT_KEYS = Object.keys(FLIGHT_COLORS);
 export const EXTRA_DEFAULTS = {
   flights: false, private: false, jets: false, military: false,
   chokepoints: false, ships: false, ports: false, sdk_sea: false, sdk_air: false, sdk_naval: false,
-  transit: false, news: false,
+  transit: false, news: false, cctv: false,
   fires: false, nws: false, gdacs: false, nuclear: false, alerts: false, gdelt: false,
   malware: false, c2: false, outages: false, attacks: false,
   aurora: false, buildings: false, terrain: false,
@@ -214,6 +215,17 @@ export const FEEDS = [
     },
   },
   {
+    key: 'cctv', rows: ['cctv'], every: 0, on: (L) => L.cctv,
+    load: async (push) => {
+      const { data, countries, failed, more } = await fetchCctv();
+      push('x-cctv', data);
+      // osirisai.live cameras join later, when (and if) its list arrives
+      if (more) more.then((merged) => { if (merged) push('x-cctv', merged.data); });
+      const offline = failed ? ` · ${failed} feed${failed > 1 ? 's' : ''} offline` : '';
+      return { rows: { cctv: `${fmt(data.features.length)} cameras · ${fmt(countries)} countries${offline}` } };
+    },
+  },
+  {
     key: 'ports', rows: ['ports'], every: 0, on: (L) => L.ports,
     load: async (push) => {
       const data = await fetchPorts();
@@ -311,13 +323,14 @@ export const EXTRA_VIS = {
   'x-news-label': (L) => L.news,
   'x-alerts-pulse': (L) => L.alerts,
   'x-alerts': (L) => L.alerts,
+  'x-cctv': (L) => L.cctv,
 };
 
 export const flightFilter = (L) => ['in', ['get', 'cls'], ['literal', FLIGHT_KEYS.filter((k) => L[k])]];
 
 /* topmost first when several features sit under the pointer */
 export const EXTRA_INTERACTIVE = [
-  'x-news', 'x-alerts', 'x-flights', 'x-ships', 'x-transit', 'x-gdacs', 'x-gdelt', 'x-c2', 'x-malware',
+  'x-news', 'x-cctv', 'x-alerts', 'x-flights', 'x-ships', 'x-transit', 'x-gdacs', 'x-gdelt', 'x-c2', 'x-malware',
   'x-attacks', 'x-outages', 'x-nuclear', 'x-chokepoints', 'x-ports', 'x-fires', 'x-nws-fill',
 ];
 
@@ -336,6 +349,8 @@ export const installExtra = (map, L, data, { below, pointsBelow, font }) => {
   if (!map.getSource('x-meteor-heads')) map.addSource('x-meteor-heads', { type: 'geojson', data: EMPTY });
   if (!map.getSource('x-chokepoints')) map.addSource('x-chokepoints', { type: 'geojson', data: CHOKEPOINTS });
   if (!map.getSource('x-news')) map.addSource('x-news', { type: 'geojson', data: LIVE_NEWS });
+  // every camera is its own dot at every zoom (no clustering); tolerance 0 keeps points exact
+  if (!map.getSource('x-cctv')) map.addSource('x-cctv', { type: 'geojson', data: data['x-cctv'] || EMPTY, tolerance: 0 });
   if (!map.getSource('x-dem')) map.addSource('x-dem', { type: 'raster-dem', tiles: [DEM_TILES], encoding: 'terrarium', tileSize: 256, maxzoom: 14 });
   if (!map.getSource('x-ofm')) map.addSource('x-ofm', { type: 'vector', url: 'https://tiles.openfreemap.org/planet' });
   if (!map.hasImage('gm-plane')) map.addImage('gm-plane', planeImage(), { sdf: true, pixelRatio: 2 });
@@ -515,12 +530,23 @@ export const installExtra = (map, L, data, { below, pointsBelow, font }) => {
     id: 'x-alerts', type: 'circle', source: 'x-alerts',
     paint: { 'circle-radius': 5, 'circle-color': ['match', ['get', 'level'], 'red', '#ef4444', 'orange', '#f97316', '#facc15'], 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.5 },
   }, pointsBelow);
+  // small and outline-free when zoomed out, so 65k dots read as a density map
   add({
-    id: 'x-news', type: 'circle', source: 'x-news',
+    id: 'x-cctv', type: 'circle', source: 'x-cctv',
+    paint: {
+      'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, 1.4, 4, 2.2, 8, 3.5, 13, 6],
+      'circle-color': ['match', ['get', 'kind'], 'video', CCTV_COLORS.video, 'snapshot', CCTV_COLORS.snapshot, CCTV_COLORS.embed],
+      'circle-opacity': ['interpolate', ['linear'], ['zoom'], 1, 0.75, 8, 0.95],
+      'circle-stroke-color': '#fdf2f8',
+      'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 5, 0, 9, 1],
+    },
+  });
+  add({
+    id: 'x-news', type: 'circle', source: 'x-news', filter: ['==', ['get', 'embed'], true],
     paint: { 'circle-radius': 7, 'circle-color': '#0ea5e9', 'circle-stroke-color': '#e0f2fe', 'circle-stroke-width': 2 },
   });
   add({
-    id: 'x-news-label', type: 'symbol', source: 'x-news', minzoom: 2,
+    id: 'x-news-label', type: 'symbol', source: 'x-news', minzoom: 2, filter: ['==', ['get', 'embed'], true],
     layout: { 'text-field': ['get', 'name'], 'text-font': [font], 'text-size': 11, 'text-offset': [0, 1.3], 'text-anchor': 'top' },
     paint: { 'text-color': '#bae6fd', 'text-halo-color': '#020617', 'text-halo-width': 1.2 },
   });
@@ -541,36 +567,32 @@ export const extraPopup = (id, p) => {
         color: FLIGHT_COLORS[p.cls],
         title: p.cs || p.hex.toUpperCase(),
         rows: [['ICAO hex', p.hex.toUpperCase()], ['Type', p.type], ['Altitude', m2ft(p.alt)], ['Ground speed', mps2kt(p.spd)], ['Heading', `${Math.round(p.trk)}°`]],
-        link: { href: `https://globe.adsb.fi/?icao=${encodeURIComponent(p.hex)}`, label: 'Open in adsb.fi' },
       };
     case 'x-fires':
       return {
-        kicker: 'Active fire (MODIS)', color: '#fb923c', title: `${Number(p.frp).toFixed(1)} MW radiative power`,
+        kicker: 'Active fire', color: '#fb923c', title: `${Number(p.frp).toFixed(1)} MW radiative power`,
         rows: [['Detected', ago(p.t)], ['Confidence', `${p.conf}%`], ['Pass', p.day ? 'Day' : 'Night']],
       };
     case 'x-nws-fill':
       return {
-        kicker: `${p.severity} · National Weather Service`, color: p.severity === 'Extreme' ? '#d946ef' : '#ef4444', title: p.event,
-        rows: [['Area', (p.area || '').slice(0, 90)], ['Until', p.ends ? new Date(p.ends).toLocaleString() : ''], ['Issued by', p.sender]],
+        kicker: `${p.severity} weather warning`, color: p.severity === 'Extreme' ? '#d946ef' : '#ef4444', title: p.event,
+        rows: [['Area', (p.area || '').slice(0, 90)], ['Until', p.ends ? new Date(p.ends).toLocaleString() : '']],
       };
     case 'x-gdacs':
       return {
         kicker: `${p.level} alert · ${GDACS_LABEL[p.type] || 'Disaster'}`, color: p.level === 'Red' ? '#ef4444' : p.level === 'Orange' ? '#f97316' : '#22c55e', title: p.name,
         rows: [['Country', p.country], ['Severity', p.severity], ['Since', p.from ? new Date(`${p.from}Z`).toLocaleDateString() : '']],
-        link: { href: p.url, label: 'GDACS report' },
       };
     case 'x-alerts':
       return {
         kicker: `Live alert · ${p.kind}`, color: p.level === 'red' ? '#ef4444' : p.level === 'orange' ? '#f97316' : '#facc15', title: p.title,
         rows: [['When', p.t ? ago(p.t) : '']],
-        link: { href: p.url, label: 'Details' },
       };
     case 'x-gdelt': {
       const root = GDELT_ROOT[p.root];
       return {
-        kicker: `${root ? root.label : 'Conflict event'} · GDELT`, color: root ? root.color : '#a78bfa', title: p.place,
+        kicker: root ? root.label : 'Conflict event', color: root ? root.color : '#a78bfa', title: p.place,
         rows: [['Actors', [p.a1, p.a2].filter(Boolean).join(' → ')], ['Mentions', p.m], ['Goldstein', p.g], ['Reported', p.t ? ago(p.t) : '']],
-        link: { href: p.url, label: 'Source article' },
       };
     }
     case 'x-nuclear':
@@ -579,13 +601,12 @@ export const extraPopup = (id, p) => {
       return { kicker: 'Maritime chokepoint', color: '#38bdf8', title: p.name, rows: [['Why it matters', p.note]] };
     case 'x-outages':
       return {
-        kicker: 'Internet outage · IODA', color: '#fb923c', title: p.name,
+        kicker: 'Internet outage', color: '#fb923c', title: p.name,
         rows: [['Signals', p.sources], ['Events (48 h)', p.events], ['Started', ago(p.start)]],
-        link: { href: `https://ioda.inetintel.cc.gatech.edu/country/${encodeURIComponent(p.code)}`, label: 'IODA dashboard' },
       };
     case 'x-attacks':
       return {
-        kicker: `Attack origin · ${p.src || 'Cloudflare Radar'}`, color: '#e11d48', title: p.name || p.country,
+        kicker: 'Attack origin', color: '#e11d48', title: p.name || p.country,
         rows: [['Share of reported attacks', `${Number(p.share).toFixed(1)}%`]],
       };
     case 'x-malware':
@@ -594,15 +615,12 @@ export const extraPopup = (id, p) => {
       return {
         kicker: `Botnet C2 · ${p.malware}`, color: p.status === 'online' ? '#f43f5e' : '#64748b', title: `${p.ip}:${p.port}`,
         rows: [['Status', p.status], ['Network', p.as], ['Country', p.country], ['Last online', p.lastOnline]],
-        link: p.src === 'Feodo Tracker'
-          ? { href: `https://feodotracker.abuse.ch/browse/host/${encodeURIComponent(p.ip)}/`, label: 'Feodo Tracker' }
-          : { href: 'https://github.com/drb-ra/C2IntelFeeds', label: 'C2IntelFeeds' },
       };
     case 'x-transit':
       return { kicker: p.op || 'Transit', color: '#2dd4bf', title: p.route ? `Route ${p.route}` : `Vehicle ${p.label}`, rows: [['Vehicle', p.label], ['Status', p.status]] };
     case 'x-ships':
       return {
-        kicker: `Ship · AIS via ${p.src}`, color: p.moving ? '#22d3ee' : '#64748b', title: p.name || `MMSI ${p.mmsi}`,
+        kicker: 'Ship · AIS', color: p.moving ? '#22d3ee' : '#64748b', title: p.name || `MMSI ${p.mmsi}`,
         rows: [['MMSI', p.mmsi], ['Speed', p.sog != null ? `${Number(p.sog).toFixed(1)} kn` : ''], ['Heading', `${Math.round(p.brg)}°`], ['Destination', p.dest], ['Last report', p.t ? ago(p.t) : '']],
       };
     case 'x-ports':
@@ -610,8 +628,7 @@ export const extraPopup = (id, p) => {
     case 'x-news':
       return {
         kicker: `Live news · ${p.city}`, color: '#0ea5e9', title: p.name,
-        embed: p.embed ? newsEmbedUrl(p.channel) : '',
-        link: { href: newsPageUrl(p.channel), label: p.embed ? 'Open on YouTube' : 'Watch live on YouTube' },
+        embed: newsEmbedUrl(p.channel),
       };
     default:
       return null;

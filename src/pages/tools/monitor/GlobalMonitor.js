@@ -15,7 +15,8 @@ import { createWindParticles, WIND_COLORS } from './windParticles';
 import {
   EXTRA_DEFAULTS, EXTRA_INTERACTIVE, EXTRA_VIS, FEEDS, FLIGHT_COLORS, extraPopup, flightFilter, installExtra,
 } from './extraLayers';
-import { PROXY } from './feeds';
+import { LIVE_NEWS, PROXY } from './feeds';
+import { CCTV_COLORS, cctvPopup, fullscreenButton } from './cctv';
 import { createSatOrbits } from './satOrbits';
 import { createMeteors } from './meteors';
 // The worker has to reach the browser untouched. Imported as a plain asset, Create React App runs it
@@ -70,6 +71,7 @@ const INTERACTIVE = [
   'cable-landings', 'cables',
 ];
 const EMPTY = { type: 'FeatureCollection', features: [] };
+const NEWS_COUNT = LIVE_NEWS.features.filter((f) => f.properties.embed).length;
 // "zoom" must stay the top-level input, so a scale is folded into each stop
 const quakeRadius = (scale = 1) => [
   'interpolate', ['linear'], ['zoom'],
@@ -117,7 +119,7 @@ const node = (tag, cls, text) => {
   return n;
 };
 
-const popupDom = ({ kicker, color, title, rows = [], link, embed }) => {
+const popupDom = ({ kicker, color, title, rows = [], embed }) => {
   const root = node('div', 'gm-pop');
   const k = node('div', 'gm-pop-k', kicker);
   if (color) k.style.setProperty('--dot', color);
@@ -135,14 +137,9 @@ const popupDom = ({ kicker, color, title, rows = [], link, embed }) => {
     frame.allow = 'autoplay; encrypted-media; picture-in-picture';
     frame.allowFullscreen = true;
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
-    root.append(frame);
-  }
-  if (link && /^https:\/\//.test(link.href || '')) {
-    const a = node('a', 'gm-pop-a', link.label);
-    a.href = link.href;
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-    root.append(a);
+    const stage = node('div', 'gm-pop-stage');
+    stage.append(frame, fullscreenButton(stage));
+    root.append(stage);
   }
   return root;
 };
@@ -443,6 +440,8 @@ const GlobalMonitor = () => {
     if (process.env.NODE_ENV === 'development') window.__gmMap = map; // handy in devtools; stripped from builds
     map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: ATTRIBUTION }), 'bottom-right');
     map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'bottom-right');
+    // the whole monitor (rail, HUD, popups), not just the canvas, goes fullscreen
+    map.addControl(new maplibregl.FullscreenControl({ container: rootRef.current }), 'bottom-right');
 
     map.on('style.load', () => {
       installLayers(map);
@@ -498,8 +497,13 @@ const GlobalMonitor = () => {
       }
       const p = f.properties;
       let content;
+      let cctv = null;
       const extra = f.layer.id.startsWith('x-') ? extraPopup(f.layer.id, p) : null;
-      if (extra) {
+      if (f.layer.id === 'x-cctv') {
+        cctv = cctvPopup(p.id);
+        if (!cctv) return;
+        content = cctv.node;
+      } else if (extra) {
         content = popupDom(extra);
       } else if (f.layer.id === 'sats') {
         const group = SAT_GROUPS.find((g) => g.key === p.g);
@@ -515,7 +519,6 @@ const GlobalMonitor = () => {
           color: group ? group.color : '#94a3b8',
           title: p.n,
           rows: [['NORAD ID', p.id], ['Altitude', `${fmt(p.alt)} km`], ['Speed', `${p.vel} km/s`]],
-          link: { href: `https://celestrak.org/satcat/table-satcat.php?CATNR=${encodeURIComponent(p.id)}`, label: 'CelesTrak record' },
         });
       } else if (f.layer.id === 'quakes') {
         content = popupDom({
@@ -523,7 +526,6 @@ const GlobalMonitor = () => {
           color: p.ageH < 1 ? '#ff3b3b' : p.ageH < 24 ? '#ff7a1a' : '#ffc53d',
           title: p.place,
           rows: [['When', `${ago(p.time)} · ${hhmm(p.time)}`], ['Depth', p.depth != null ? `${Math.round(p.depth)} km` : ''], ['Tsunami flag', p.tsunami ? 'Yes' : '']],
-          link: { href: p.url, label: 'USGS event page' },
         });
       } else if (f.layer.id === 'events') {
         const kind = EVENT_KINDS[p.kind] || EVENT_KINDS.manmade;
@@ -532,23 +534,18 @@ const GlobalMonitor = () => {
           color: kind.color,
           title: p.title,
           rows: [['Last update', ago(p.date)], ['Tracked since', p.steps > 1 ? ago(p.since) : ''], ['Intensity', p.magnitude]],
-          link: { href: p.source, label: p.sourceName ? `Source: ${p.sourceName}` : 'Source' },
         });
       } else if (f.layer.id === 'cable-landings') {
         content = popupDom({ kicker: 'Cable landing point', color: '#e2e8f0', title: p.name });
       } else {
-        content = popupDom({
-          kicker: 'Submarine cable',
-          color: p.color,
-          title: p.name,
-          link: { href: `https://www.submarinecablemap.com/submarine-cable/${encodeURIComponent(p.id)}`, label: 'TeleGeography map' },
-        });
+        content = popupDom({ kicker: 'Submarine cable', color: p.color, title: p.name });
       }
       const isSat = f.layer.id === 'sats';
-      popupRef.current = new maplibregl.Popup({ closeButton: true, maxWidth: extra && extra.embed ? '360px' : '280px', offset: 10, className: 'gm-popup' })
-        .setLngLat(isSat ? f.geometry.coordinates : e.lngLat)
+      popupRef.current = new maplibregl.Popup({ closeButton: true, maxWidth: cctv ? '380px' : extra && extra.embed ? '360px' : '280px', offset: 10, className: 'gm-popup' })
+        .setLngLat(isSat || cctv ? f.geometry.coordinates : e.lngLat)
         .setDOMContent(content)
         .addTo(map);
+      if (cctv) popupRef.current.on('close', cctv.destroy);
       if (satGLRef.current) satGLRef.current.follow(isSat ? popupRef.current : null, isSat ? { g: p.g, id: p.id } : null);
     });
 
@@ -878,8 +875,11 @@ const GlobalMonitor = () => {
     },
     {
       key: 'media', label: 'Live media', icon: <FaTv />,
-      source: 'Broadcasters’ own 24/7 YouTube streams',
-      items: [{ key: 'news', label: 'Live news feeds', color: '#0ea5e9' }],
+      source: 'Broadcasters’ own 24/7 YouTube streams · traffic and weather cameras from road agencies’ open data',
+      items: [
+        { key: 'news', label: 'Live news feeds', color: '#0ea5e9' },
+        { key: 'cctv', label: 'Public CCTV', color: CCTV_COLORS.video },
+      ],
     },
     {
       key: 'hazard', label: 'Hazard', icon: <FaBolt />,
@@ -933,7 +933,7 @@ const GlobalMonitor = () => {
     if (key === 'buildings') return 'zoom 14+';
     if (key === 'terrain') return 'zoom 8+';
     if (key === 'chokepoints') return '14';
-    if (key === 'news') return '11';
+    if (key === 'news') return String(NEWS_COUNT);
     if (key === 'rain') return radar.frames.length ? hhmm(radar.frames[radar.frames.length - 1].time) : '';
     if (key === 'wind') return windTime ? windTime.slice(11, 16) : '';
     if (key === 'clouds') return '3 sats';
@@ -1037,7 +1037,7 @@ const GlobalMonitor = () => {
   const utc = clock.toISOString().slice(11, 19);
 
   return (
-    <Root ref={rootRef}>
+    <Root ref={rootRef} data-native-cursor>
       <MapBox ref={containerRef} data-lenis-prevent />
       {FEEDS.map((f) => (
         <FeedRunner key={f.key} feed={f} on={f.on(layers)} ready={ready} retry={retry[f.key]} push={push} onRows={onFeedRows} onState={onFeedState} />
@@ -1140,7 +1140,11 @@ const GlobalMonitor = () => {
                 <p>
                   Ships come from Finland&apos;s open AIS feed (Baltic) and, with an aisstream key on the proxy,
                   from the whole world. Flight and ship vectors show where each one will be on its current
-                  course. Surveillance camera feeds are left out on purpose.
+                  course. Public CCTV shows the traffic and weather cameras that transport agencies publish
+                  as open data (TfL, Fintraffic, Caltrans, Hong Kong&apos;s Transport Department, Singapore&apos;s
+                  LTA, Iowa DOT and the City of Austin), plus the public webcams listed by osirisai.live when
+                  that site lets this one read its list. Images and streams load straight from each agency,
+                  and the map adds no detection or tracking of its own.
                 </p>
                 <p>
                   On the globe, satellite heights are compressed so LEO, GPS and the GEO belt all fit in view;
@@ -1245,6 +1249,8 @@ const Root = styled.div`
   && .maplibregl-ctrl-attrib.maplibregl-compact { min-height: 24px; }
   .maplibregl-ctrl-bottom-right { margin-bottom: 8px; margin-right: 4px; }
 
+  /* popups sit over the HUD stats, view bar and dock (z-index 3), under the rail and flyout */
+  && .gm-popup { z-index: 4; }
   && .gm-popup .maplibregl-popup-content {
     ${glass};
     border-radius: 14px;
@@ -1266,9 +1272,48 @@ const Root = styled.div`
     span { color: #94a3b8; }
     b { font-weight: 600; color: #e2e8f0; text-align: right; }
   }
-  .gm-pop-a { display: inline-block; margin-top: 8px; font-size: 12.5px; color: ${ACCENT}; text-decoration: none; }
-  .gm-pop-a:hover { text-decoration: underline; }
-  .gm-pop-v { display: block; width: 320px; max-width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; margin-top: 10px; background: #000; }
+  .gm-pop-stage, .gm-cctv-stage {
+    position: relative; width: 340px; max-width: 100%; aspect-ratio: 16 / 9;
+    border-radius: 8px; overflow: hidden; background: #000;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .gm-pop-stage { width: 320px; margin-top: 10px; }
+  .gm-cctv-stage { margin: 2px 0 8px; }
+  .gm-pop-v { display: block; width: 100%; height: 100%; border: 0; background: #000; }
+  .gm-pop-stage:fullscreen, .gm-cctv-stage:fullscreen {
+    width: 100vw; height: 100vh; max-width: none; aspect-ratio: auto; margin: 0; border-radius: 0;
+  }
+  /* Safari: kept apart, an unknown pseudo-class would void the rule above */
+  .gm-pop-stage:-webkit-full-screen, .gm-cctv-stage:-webkit-full-screen {
+    width: 100vw; height: 100vh; max-width: none; aspect-ratio: auto; margin: 0; border-radius: 0;
+  }
+  .gm-fs-btn {
+    position: absolute; top: 6px; right: 6px; z-index: 3;
+    width: 28px; height: 28px; padding: 0; border-radius: 7px;
+    border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(0, 0, 0, 0.55); color: #f8fafc;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    svg { width: 15px; height: 15px; }
+    &:hover { border-color: ${ACCENT}; color: ${ACCENT}; }
+  }
+  .gm-cctv-media { width: 100%; height: 100%; object-fit: contain; border: 0; background: #000; display: block; }
+  .gm-cctv-tag {
+    position: absolute; top: 6px; left: 6px; z-index: 2; pointer-events: none;
+    padding: 2px 7px; border-radius: 5px; background: rgba(0, 0, 0, 0.62);
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.04em; color: #f8fafc;
+  }
+  .gm-cctv-bar {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 5px 8px; pointer-events: none;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.7)); font-size: 10.5px; color: #e2e8f0;
+  }
+  .gm-cctv-msg { padding: 14px; font-size: 12px; color: #cbd5e1; text-align: center; line-height: 1.5; }
+  .gm-cctv-actions { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
+  .gm-cctv-btn {
+    border: 1px solid ${HUD_LINE}; background: rgba(255, 255, 255, 0.06); color: #e2e8f0;
+    border-radius: 7px; padding: 4px 10px; font: inherit; font-size: 12px; cursor: pointer;
+    &:hover:not(:disabled) { border-color: ${ACCENT}; color: ${ACCENT}; }
+    &:disabled { opacity: 0.4; cursor: default; }
+  }
+  .gm-cctv-notes { margin-top: 6px; font-size: 11px; color: #94a3b8; line-height: 1.45; &:empty { display: none; } }
 `;
 
 const MapBox = styled.div`

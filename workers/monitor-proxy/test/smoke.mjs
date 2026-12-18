@@ -12,8 +12,8 @@ for (const k of ['OPENSKY_CLIENT_ID', 'OPENSKY_CLIENT_SECRET', 'CF_RADAR_TOKEN']
 }
 const ctx = { waitUntil() {} };
 
-const ENDPOINTS = ['/health', '/flights', '/fires', '/c2', '/gdelt', '/malware', '/attacks'];
-const ROW_KEYS = ['states', 'fires', 'servers', 'events', 'origins', 'endpoints'];
+const ENDPOINTS = ['/health', '/flights', '/fires', '/c2', '/gdelt', '/malware', '/attacks', '/cctv'];
+const ROW_KEYS = ['states', 'fires', 'servers', 'events', 'origins', 'cameras', 'endpoints'];
 // Expected statuses; /attacks is 501 unless CF_RADAR_TOKEN is set.
 const EXPECT = { '/attacks': env.CF_RADAR_TOKEN ? 200 : 501 };
 

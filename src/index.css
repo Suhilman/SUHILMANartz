@@ -134,6 +134,10 @@ html, body {
 /* Cursor: hide native pointer on devices that get the custom cursor */
 @media (pointer: fine) {
   html, body, a, button, input, textarea, select, label { cursor: none; }
+  /* areas that need precise pointing (maps) keep the native pointer; CursorOverlay hides there */
+  [data-native-cursor] { cursor: default; }
+  [data-native-cursor] :is(a, button, label, select, [role="button"]) { cursor: pointer; }
+  [data-native-cursor] :is(input, textarea) { cursor: text; }
 }
 
 body {

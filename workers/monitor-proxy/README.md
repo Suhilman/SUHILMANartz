@@ -25,6 +25,7 @@ Every data response is `application/json` with
 | `/malware` | 6 h | [C2IntelFeeds](https://github.com/drb-ra/C2IntelFeeds) `IPC2s-30day.csv`, geolocated with [ip-api.com](https://ip-api.com) batch | `{ servers: [{ ip, family, country, city, as, lon, lat }] }` |
 | `/attacks` | 30 min | [Cloudflare Radar](https://radar.cloudflare.com) layer-7 attack origins, last 24 h (optional) | `{ origins: [{ country, name, share, lon, lat }] }` |
 | `/ships` | 2 min | [aisstream.io](https://aisstream.io) AIS WebSocket, listened to for 8 s per refresh and merged into a 30-min fleet (optional, needs `AISSTREAM_KEY`) | `{ heard, ships: [[mmsi, name, lon, lat, cogDeg, sogKnots, headingDeg, navStatus, seenMs]] }` |
+| `/cctv` | 4 h | [osirisai.live](https://osirisai.live) public CCTV directory (`/api/cctv`) | `{ upstreamTime, sources: [name], cameras: [[id, lon, lat, name, city, country, sourceIndex, streamType, streamUrl, feedUrl, externalUrl]] }` |
 | `/health` | no cache | none | `{ ok, time, endpoints: [{ path, maxAge, source }], upstreams }` |
 
 Details:
@@ -52,6 +53,13 @@ Details:
   early if ip-api's `X-Rl` header says the per-minute allowance is nearly used. IPs that
   could not be geolocated are counted in `unplaced`. `family` comes from the feed's `ioc`
   column (for example `Possible Cobaltstrike C2 IP` becomes `Cobaltstrike`).
+- **`/cctv`**: camera coordinates rounded to 5 decimals, text fields capped, source names
+  sent once in `sources` and referenced by index. Only `http(s)://` URLs and the API's own
+  `/api/cctv/...` paths are kept (the page resolves those against osirisai.live). The page
+  reads `frame?id=` and `proxy?url=` straight from osirisai.live as image/video sources,
+  and calls `resolve` / `stream-status` directly, so those need no route here. osirisai.live
+  sits behind a Cloudflare managed challenge; if it challenges the Worker, `/cctv` answers
+  502 with that reason instead of trying to get around it.
 - **`/attacks`**: returns `501 {"error":"not configured"}` unless the `CF_RADAR_TOKEN`
   secret is set. `share` is the percentage of layer-7 attack traffic from that country.
 
@@ -87,6 +95,7 @@ Show the `source` string near the map. Upstream terms (check them before any cha
 | C2IntelFeeds | CC BY-NC-SA 4.0 (attribution, non-commercial, share-alike). |
 | ip-api.com | Free endpoint is for non-commercial use only and HTTP only. |
 | Cloudflare Radar | CC BY-NC 4.0. |
+| osirisai.live CCTV | No published terms; the cameras themselves are public feeds of their listed operators. Ask osirisai.live before relying on it. |
 
 ## Deploy
 

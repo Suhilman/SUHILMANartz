@@ -30,6 +30,11 @@ const ROUTES = {
     load: loadAttacks,
     requires: 'CF_RADAR_TOKEN',
   },
+  '/cctv': {
+    maxAge: 4 * 60 * 60,
+    source: 'osirisai.live public CCTV directory',
+    load: loadCctv,
+  },
   '/ships': {
     maxAge: 2 * 60,
     source: 'aisstream.io (AIS)',
@@ -594,6 +599,58 @@ async function loadFires() {
     ]);
   }
   return { fires };
+}
+
+// ---------------------------------------------------------------------------
+// Public CCTV directory (osirisai.live)
+// ---------------------------------------------------------------------------
+
+const CCTV_LIST = 'https://osirisai.live/api/cctv';
+const CCTV_TYPES = new Set(['hls', 'mp4', 'mjpeg', 'iframe', 'jpg']);
+const r5 = (n) => Math.round(n * 1e5) / 1e5;
+const text = (v, max = 160) => (typeof v === 'string' ? v.slice(0, max) : '');
+// absolute http(s) URLs and the API's own relative paths survive; anything else becomes ""
+const cctvUrl = (u) => (typeof u === 'string' && (/^https?:\/\//i.test(u) || u.startsWith('/api/cctv/')) ? u.slice(0, 600) : '');
+
+async function loadCctv() {
+  const res = await upstream('osirisai', CCTV_LIST, { timeout: 60000, headers: { Accept: 'application/json' } });
+  if (res.status === 403 && res.headers.get('cf-mitigated') === 'challenge') {
+    try { await res.body?.cancel(); } catch { /* ignore */ }
+    throw new UpstreamError('osirisai', 'HTTP 403, Cloudflare challenge (the site does not admit server-side clients)');
+  }
+  const data = await (await expectOk('osirisai', res)).json();
+
+  // the source names repeat tens of thousands of times: send each once
+  const sources = [];
+  const sourceIndex = new Map();
+  const cameras = [];
+  for (const c of data.cameras || []) {
+    const lat = num(c.lat);
+    const lon = num(c.lng);
+    if (lat === null || lon === null || !c.id) continue;
+    const src = text(c.source, 80);
+    let si = sourceIndex.get(src);
+    if (si === undefined) {
+      si = sources.length;
+      sources.push(src);
+      sourceIndex.set(src, si);
+    }
+    cameras.push([
+      text(String(c.id), 200),
+      r5(lon),
+      r5(lat),
+      text(c.name),
+      text(c.city, 80),
+      text(c.country, 60),
+      si,
+      CCTV_TYPES.has(c.stream_type) ? c.stream_type : '',
+      cctvUrl(c.stream_url),
+      cctvUrl(c.feed_url),
+      cctvUrl(c.external_url),
+    ]);
+  }
+  if (!cameras.length) throw new UpstreamError('osirisai', 'empty camera list');
+  return { upstreamTime: Date.parse(data.timestamp) || null, sources, cameras };
 }
 
 // ---------------------------------------------------------------------------
