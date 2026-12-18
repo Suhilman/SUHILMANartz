@@ -9,6 +9,7 @@
  * `y` cursors always mean the TOP of a text box.
  */
 import * as kit from './kit.js';
+import { drawOrnaments } from './ornaments.js';
 import content from '../data/portfolioContent.js';
 
 const { mm } = kit;
@@ -53,12 +54,14 @@ export default async function generatePortfolioPdf(opts = {}) {
   ]);
 
   kit.filledRect(doc, 0, 0, PAGE_W, PAGE_H, '#ffffff');
+  drawOrnaments(doc);
   let y = drawHeader(doc, avatarImg);
   y = drawProjects(doc, y + 5.5);
   y = drawBottom(doc, y + 6, kit.imageToDataUrl(qrImg));
 
-  // The page is a fixed A4: anything drawn below it is silently cut off.
-  if (y > PAGE_H - 8) console.warn(`Portfolio PDF runs into the bottom margin (${y.toFixed(1)} mm)`);
+  // The page is a fixed A4 and its bottom ~21 mm is the wave band (ornaments.js):
+  // anything drawn there would sit on the waves.
+  if (y > PAGE_H - 21) console.warn(`Portfolio PDF runs into the bottom wave band (${y.toFixed(1)} mm)`);
   if (opts.returnLayout) return { bottomMm: y, pageMm: PAGE_H };
   if (opts.returnDoc) return doc;
   doc.save('Portofolio Suhilman.pdf');

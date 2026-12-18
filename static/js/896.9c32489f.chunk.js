@@ -1,2 +1,0 @@
-"use strict";(self.webpackChunkSUHILMANartz=self.webpackChunkSUHILMANartz||[]).push([[896],{1896(t,a,e){e.r(a),e.d(a,{default:()=>o});e(5043);var s=e(184),n=e(6033),i=e(4062),l=e(8131),c=e(579);const o=()=>(0,c.jsx)(n.A,{title:"Radio Indonesia",icon:(0,c.jsx)(s.Uhg,{}),subtitle:"".concat(l.uy.length," live stations: RRI, local FM and net radio"),badge:"Live stream",children:(0,c.jsx)(i.gK,{stations:l.uy})})}}]);
-//# sourceMappingURL=896.9c32489f.chunk.js.map
