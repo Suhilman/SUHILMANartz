@@ -9,6 +9,7 @@
  * `y` cursors always mean the TOP of a text box.
  */
 import * as kit from './kit.js';
+import { drawOrnaments } from './ornaments.js';
 import content from '../data/cvContent.js';
 
 const { mm } = kit;
@@ -44,12 +45,14 @@ export default async function generateCvPdf(opts = {}) {
   ]);
 
   kit.filledRect(doc, 0, 0, PAGE_W, PAGE_H, '#ffffff');
+  drawOrnaments(doc);
   drawHeader(doc, avatarImg);
   const mainBottom = drawMain(doc);
   const sideBottom = drawSide(doc, kit.imageToDataUrl(qrImg));
 
+  // Below ~277 mm the bottom wave band begins (ornaments.js).
   const bottom = Math.max(mainBottom, sideBottom);
-  if (bottom > PAGE_H - 8) console.warn(`CV PDF runs into the bottom margin (${bottom.toFixed(1)} mm)`);
+  if (bottom > PAGE_H - 21) console.warn(`CV PDF runs into the bottom wave band (${bottom.toFixed(1)} mm)`);
   if (opts.returnLayout) return { mainBottom, sideBottom, pageMm: PAGE_H };
   if (opts.returnDoc) return doc;
   doc.save('CV Suhilman.pdf');

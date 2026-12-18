@@ -1,6 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 import DocFonts, { DOC_COLORS as C } from './docFonts';
+import DocOrnaments from './DocOrnaments';
 
 /**
  * On-screen Portfolio. Same geometry as the PDF generator
@@ -28,6 +29,7 @@ const PortfolioDocument = () => {
     <Backdrop>
       <DocFonts />
       <Page>
+        <DocOrnaments />
         <Header>
           <Photo src={`${process.env.PUBLIC_URL}/${content.avatarSrc}`} alt={content.name} />
           <Identity>
@@ -120,11 +122,16 @@ const Page = styled.div`
   flex-shrink: 0;
   background: #fff;
   box-shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 12px 40px rgba(15, 23, 42, .10);
-  padding: 12mm 12mm 10mm;
+  /* bottom padding keeps text clear of the 21mm wave band (DocOrnaments) */
+  padding: 12mm 12mm 21mm;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   @media (max-width: 820px) {
     width: 100%;
     min-height: 0;
-    padding: 24px 20px;
+    /* the wave band scales with page width: 21/210 = 10% of it */
+    padding: 24px 20px calc(24px + 10%);
   }
 `;
 

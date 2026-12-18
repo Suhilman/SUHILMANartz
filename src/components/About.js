@@ -7,20 +7,20 @@ import { useNavigate } from 'react-router-dom';
 import { Tilt, RevealWords } from './fx';
 
 const SOFT_SKILLS = [
-    'Communication',
-    'System analysis',
-    'Problem solving',
-    'Algorithms & logic',
-    'Technical writing',
+    { name: 'Communication',      level: 90 },
+    { name: 'System analysis',    level: 90 },
+    { name: 'Problem solving',    level: 85 },
+    { name: 'Algorithms & logic', level: 80 },
+    { name: 'Technical writing',  level: 60 },
 ];
 
 const TECHNICAL_SKILLS = [
-    'React / Next.js / Vue.js',
-    'UI/UX design in Figma',
-    'Laravel / Nest.js / Express.js / PHP',
-    'Flutter / Swift / React Native',
-    'Python / Rust',
-    'Adobe / Microsoft Office',
+    { name: 'React / Next.js / Vue.js',             level: 90 },
+    { name: 'UI/UX design in Figma',                level: 75 },
+    { name: 'Laravel / Nest.js / Express.js / PHP', level: 65 },
+    { name: 'Flutter / Swift / React Native',       level: 60 },
+    { name: 'Python / Rust',                        level: 50 },
+    { name: 'Adobe / Microsoft Office',             level: 80 },
 ];
 
 const EDUCATION_HISTORY = [
@@ -99,8 +99,8 @@ const AboutPage = () => {
                 <Details>
                     <Row>
                         {[
-                            { title: 'Soft Skills',      data: SOFT_SKILLS },
-                            { title: 'Technical Skills', data: TECHNICAL_SKILLS },
+                            { title: 'Soft Skills',      data: SOFT_SKILLS,      gradient: 'var(--gradient-primary)' },
+                            { title: 'Technical Skills', data: TECHNICAL_SKILLS, gradient: 'var(--gradient-secondary)' },
                         ].map((sec, idx) => (
                             <Tilt key={sec.title} max={6} scale={1.02}>
                                 <Card
@@ -111,8 +111,29 @@ const AboutPage = () => {
                                     transition={{ duration: 0.6, delay: idx * 0.15 }}
                                 >
                                     <CardTitle>{sec.title}</CardTitle>
-                                    {sec.data.map((name) => (
-                                        <Skill key={name}>{name}</Skill>
+                                    {sec.data.map((s, i) => (
+                                        <Skill key={s.name}>
+                                            <SkillHead>
+                                                <span>{s.name}</span>
+                                                <em>{s.level}%</em>
+                                            </SkillHead>
+                                            {/* The full-width track is what gets observed: the fill
+                                                starts at width 0, and a zero-area element is an
+                                                unreliable IntersectionObserver target. */}
+                                            <ProgressTrack
+                                                as={motion.div}
+                                                initial="hidden"
+                                                whileInView="shown"
+                                                viewport={viewport}
+                                            >
+                                                <ProgressFill
+                                                    as={motion.div}
+                                                    variants={{ hidden: { width: 0 }, shown: { width: `${s.level}%` } }}
+                                                    transition={{ duration: 1.1, delay: 0.2 + i * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                                                    style={{ background: sec.gradient }}
+                                                />
+                                            </ProgressTrack>
+                                        </Skill>
                                     ))}
                                 </Card>
                             </Tilt>
@@ -345,13 +366,28 @@ const CardTitle = styled.h3`
 `;
 
 const Skill = styled.div`
-    padding: 9px 0;
-    border-bottom: 1px solid var(--divider-color);
+    margin-bottom: 14px;
+    &:last-child { margin-bottom: 0; }
+`;
+const SkillHead = styled.div`
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
     font-size: 14px;
-    font-weight: 500;
-    color: var(--text-color);
-    &:first-of-type { padding-top: 0; }
-    &:last-child { border-bottom: none; padding-bottom: 0; }
+    span { color: var(--text-color); font-weight: 500; }
+    em   { color: var(--text-muted); font-family: var(--font-mono); font-style: normal; font-size: 12px; flex-shrink: 0; }
+`;
+const ProgressTrack = styled.div`
+    height: 6px;
+    background: var(--ProgressBar);
+    border-radius: 999px;
+    overflow: hidden;
+`;
+const ProgressFill = styled.div`
+    height: 100%;
+    border-radius: 999px;
+    box-shadow: 0 0 12px var(--accent-glow);
 `;
 
 const StyledTimeline = styled(Timeline)`
